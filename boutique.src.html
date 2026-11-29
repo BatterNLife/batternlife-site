@@ -1639,6 +1639,23 @@ main > section.legalp{min-height:0!important;padding-block:clamp(40px,5vw,72px)!
 <style id="nm">header.bar .logo{flex-direction:column;align-items:center;gap:2px}
 .nm-by{display:block;font-family:var(--sans);font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;color:#85524D;font-weight:500;line-height:1;margin-top:1px}
 header.bar .icons a:not(.hdr-order){color:#85524D}header.bar .icons a:not(.hdr-order):hover{color:#6E3F37}</style>
+<style id="newp">.newp{display:grid;grid-template-columns:172px 1fr;gap:28px;align-items:center;max-width:640px;margin:0 auto 26px;padding:24px 28px 24px 22px;background:#FFFDF8;border:0;border-radius:6px;font:inherit;color:inherit;text-align:left;cursor:pointer;position:relative;box-shadow:0 2px 0 rgba(43,35,30,.04),0 12px 26px rgba(43,35,30,.13);transition:transform .3s,box-shadow .3s}
+.newp:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(43,35,30,.17)}
+.newp-ph{aspect-ratio:1;overflow:hidden;padding:6px 6px 18px;background:#fff;box-shadow:0 5px 12px rgba(43,35,30,.16);transform:rotate(-2deg)}
+.newp-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.newp-tag{display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:var(--ink);font-family:var(--sans);font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:5px 10px}
+.newp-tag i{width:6px;height:6px;border-radius:50%;background:#85524D}
+.newp-meta{display:inline-block;margin-left:10px;font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mahogany)}
+.newp h3{font-family:var(--sans);font-weight:500;font-size:clamp(1.1rem,1.8vw,1.35rem);line-height:1.25;margin:10px 0 6px;color:var(--ink)}
+.newp p{font-family:var(--serif);font-size:.9rem;line-height:1.6;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.newp-go{display:inline-block;font-family:var(--sans);font-size:.66rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mahogany);border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.newp:hover .newp-go{color:#85524D}
+@media (max-width:600px){.newp{grid-template-columns:96px 1fr;gap:16px;padding:14px 16px 14px 14px;margin-bottom:20px}.newp-meta{display:block;margin:8px 0 0}.newp h3{margin-top:6px;font-size:1rem}.newp p{display:none}}</style>
+<style id="jshort">.jwrap[data-mode="cover"] .notes{padding:26px 0 24px}section.notesp .sec-head{margin-bottom:20px}section.notesp .jfoot{margin-top:12px}.newp{margin-bottom:14px!important}
+@media (min-width:861px) and (max-height:820px){.newp{grid-template-columns:120px 1fr;padding:16px 24px 16px 18px}.newp p{-webkit-line-clamp:2}.newp h3{margin:6px 0 4px}}
+@media (max-height:800px){.newp{grid-template-columns:96px 1fr;padding:14px 22px 14px 16px}.newp p{display:none}.newp h3{margin:6px 0 8px}.jwrap[data-mode="cover"] .notes{padding:18px 0 12px}section.notesp .sec-head{margin-bottom:14px}}
+section.notesp .note{height:248px}section.notesp .note p{-webkit-line-clamp:2;min-height:0}
+@media (max-width:860px){section.notesp .note{height:256px}}</style>
 </head>
 <body>
 
@@ -1856,7 +1873,7 @@ header.bar .icons a:not(.hdr-order){color:#85524D}header.bar .icons a:not(.hdr-o
   <section class="notesp"><div class="wrap">
     <div class="sec-head">
       <h2>Baking <span class="pop">Journal</span></h2>
-      <p>Little tips and lessons, jotted down between batches. From baking basics to buttercream troubleshooting, here's what I've learned from years in the kitchen. Tap a card to read the full tip.</p>
+      <p>Tips and advice from a mom baker, jotted down between batches. The lessons, the mess and everything in between. Tap a card to read more.</p>
     </div>
     <div class="notes">
       <button type="button" class="note" data-note="n1"><span class="note-polaroid"><img src="@@note_flour@@" alt="" loading="lazy"></span><span class="note-from">From my baking journal</span><span class="note-label">Tip no. 01</span><h3>Welcome to My Baking Journal!</h3><p>Welcome to my little corner of the baking world! Whether you're just getting started or you've been baking for years, there's always something new to learn.</p><span class="note-foot"><span>Nov 6</span><span>Read the card <span aria-hidden="true">→</span></span></span></button>
@@ -2412,7 +2429,9 @@ setTimeout(function(){pick('c_center')},60);
 addEventListener('hashchange',function(){if(location.hash.indexOf('#/contact')===0){var sel=document.querySelector('#contact-form select[name=reason]');if(sel&&!window.__bnlOrder){sel.value=''}window.__bnlOrder=false}});
 </script>
 <script>
-document.querySelectorAll('[data-scroll]').forEach(function(a){a.addEventListener('click',function(){var sel=a.dataset.scroll;setTimeout(function(){var t=document.querySelector(sel),hb=document.querySelector('header.bar');if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-(hb?hb.offsetHeight:0),behavior:'smooth'})},150)})});
+document.querySelectorAll('[data-scroll]').forEach(function(a){a.addEventListener('click',function(){var sel=a.dataset.scroll;setTimeout(function(){var t=document.querySelector(sel),hb=document.querySelector('header.bar'),H=hb?hb.offsetHeight:0;if(!t)return;
+if(sel==='.notesp'){var c=t.querySelector('.wrap')||t,r=c.getBoundingClientRect(),av=innerHeight-H,gap=(av-r.height)/2;window.scrollTo({top:r.top+scrollY-H-(gap>0?gap:12),behavior:'smooth'});return}
+window.scrollTo({top:t.getBoundingClientRect().top+scrollY-H,behavior:'smooth'})},150)})});
 </script>
 <script>
 (function(){var f=document.getElementById('order-form');if(!f)return;
@@ -2606,6 +2625,13 @@ function open(){var h=want();if(!h)return;var d=document.querySelector('dialog.n
 if(live&&location.pathname.indexOf(d.dataset.page)!==0){location.replace(d.dataset.page+h);return}
 document.querySelectorAll('dialog[open]').forEach(function(x){if(x!==d)x.close()});if(!d.open){d.showModal();d.scrollTop=0}}
 addEventListener('hashchange',open);addEventListener('popstate',open);if(document.readyState==='complete')setTimeout(open,60);else addEventListener('load',function(){setTimeout(open,60)})})();</script>
+
+<script id="newp-js">(function(){function txt(el,q){var x=el.querySelector(q);return x?x.textContent.trim():''}
+function make(src,meta){var img=src.querySelector('img'),b=document.createElement('button');b.type='button';b.className='newp';b.dataset.note=src.dataset.note;
+b.innerHTML='<span class="newp-ph"><img alt="" loading="lazy"></span><span class="newp-tx"><span class="newp-tag"><i></i>Newest Post</span><span class="newp-meta"></span><h3></h3><p></p><span class="newp-go">Read it now →</span></span>';
+if(img)b.querySelector('img').src=img.getAttribute('src');b.querySelector('.newp-meta').textContent=meta;b.querySelector('h3').textContent=txt(src,'h3');b.querySelector('p').textContent=txt(src,'p');return b}
+var bn=[].slice.call(document.querySelectorAll('.notes > .note[data-note]'));if(bn.length){var last=bn.reduce(function(a,c){return +c.dataset.note.slice(1)>+a.dataset.note.slice(1)?c:a});var f=last.querySelector('.note-foot span');var g=document.querySelector('section.notesp .notes');g=g.closest('.jwrap')||g;var lb=last.querySelector('.note-label'),tn=lb&&lb.firstChild?lb.firstChild.textContent.trim():'';g.parentNode.insertBefore(make(last,(tn?tn+' · ':'')+(f?f.textContent.trim():'')),g)}
+})();</script>
 
 </body>
 </html>
