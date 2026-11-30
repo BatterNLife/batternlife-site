@@ -1951,6 +1951,15 @@ html[data-abg="blush"]{--bgc:#F6E6DF}html[data-abg="petal"]{--bgc:#F3DDD5}html[d
 .pvsw button{font:inherit;border:0;background:transparent;color:#fff;padding:6px 10px;cursor:pointer}.pvsw button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
 html.pvm[data-route="mom"] .pvsw{display:flex}html:has(dialog[open]) .pvsw{display:none!important}
 </style>
+<style id="igslot-css">.igslot{max-width:380px;margin:0 auto}
+.igw{position:relative;width:100%;aspect-ratio:9/16;max-height:680px;background:#F3E7DD;border-radius:8px;overflow:hidden;box-shadow:0 10px 24px rgba(43,35,30,.14)}
+.igw iframe{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+.igp{display:block;position:relative;aspect-ratio:9/16;max-height:620px;border-radius:8px;overflow:hidden;box-shadow:0 10px 24px rgba(43,35,30,.16)}
+.igp img{width:100%;height:100%;object-fit:cover;display:block}
+.igp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,35,30,0) 50%,rgba(43,35,30,.45))}
+.igp .pl{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(255,253,248,.92);display:grid;place-items:center;z-index:1;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.igp .pl svg{width:26px;height:26px;margin-left:4px;fill:#85524D}
+.igl{display:inline-block;margin-top:14px;font-family:var(--sans);font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#85524D}</style>
 </head>
 <body>
 
@@ -2490,7 +2499,7 @@ html.pvm[data-route="mom"] .pvsw{display:flex}html:has(dialog[open]) .pvsw{displ
   var open='<path d="M4 7h16M4 12h16M4 17h16"/>',close='<path d="M6 6l12 12M18 6L6 18"/>';
   function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');b.querySelector('svg').innerHTML=o?close:open}
   if(b){b.addEventListener('click',function(){set(!h.classList.contains('open'))});h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){set(false)})})}
-  document.querySelectorAll('[data-reels]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var r=document.getElementById(a.dataset.reels);if(r)r.showModal()})});
+  document.querySelectorAll('[data-reels]:not(.lv-grid)').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var r=document.getElementById(a.dataset.reels);if(r)r.showModal()})});
   document.querySelectorAll('[data-reels-card]').forEach(function(c){c.style.cursor='pointer';c.addEventListener('click',function(e){if(e.target.closest('a'))return;var r=document.getElementById(c.dataset.reelsCard);if(r)r.showModal()})});
   document.querySelectorAll('.rdialog').forEach(function(r){r.querySelector('.cclose').addEventListener('click',function(){r.close()});r.addEventListener('click',function(e){if(e.target===r)r.close()})});
   var f=document.getElementById('contact-form');
@@ -2955,5 +2964,12 @@ function add(){F.slice(n,n+per).forEach(function(f){inner.appendChild(fig(f,cls)
 var a=box('album'),ax=document.createElement('div');ax.className='ax';a.appendChild(ax);var grp={},ord=[];F.forEach(function(f){var p=f.dataset.post||'x';if(!grp[p]){grp[p]=[];ord.push(p)}grp[p].push(f)});
 ord.forEach(function(p){var L=grp[p],nd=document.getElementById('note-'+p),t=nd?nd.getAttribute('aria-label'):'Family moments';var b=document.createElement('button');b.type='button';b.className='al';b.innerHTML='<div class="stk"></div><div class="cov"><img alt="" loading="lazy"><i class="spine"></i></div><div class="mini"></div><span class="txt"><h3></h3><span class="cnt"></span></span>';b.querySelector('.cov img').src=src(L[0]);var mi=b.querySelector('.mini');L.slice(0,4).forEach(function(f){var im=document.createElement('img');im.alt='';im.loading='lazy';im.src=src(f);mi.appendChild(im)});mi.dataset.n=Math.min(4,L.length);var st=b.querySelector('.stk');L.slice(0,3).reverse().forEach(function(f){var sp=document.createElement('span');sp.innerHTML='<img alt="" loading="lazy">';sp.querySelector('img').src=src(f);st.appendChild(sp)});
 while(st.children.length<3){st.insertBefore(document.createElement('span'),st.firstChild)}b.querySelector('h3').textContent=t;b.querySelector('.cnt').textContent=L.length+(L.length>1?' photos':' photo');b.setAttribute('aria-label','Open album: '+t);b.onclick=function(){var lb=document.querySelector('.lbox-mom');if(lb)lb.dataset.album=p;L[0].click()};ax.appendChild(b)});})();</script>
+<script id="igslot-js">(function(){var pv=document.documentElement.classList.contains('pvm');
+function build(el){if(el.dataset.done)return;el.dataset.done=1;var u=el.dataset.ig.replace(/\/?$/,'/'),img=el.dataset.igImg||'';
+var h='';if(!pv){h='<div class="igw"><iframe src="'+u+'embed/" loading="lazy" title="Instagram reel" allowtransparency="true" allow="encrypted-media; autoplay; clipboard-write; picture-in-picture" scrolling="no"></iframe></div>'}
+else{h='<a class="igp" href="'+u+'" target="_blank" rel="noopener" aria-label="Watch the reel on Instagram">'+(img?'<img alt="" loading="lazy" src="'+img+'">':'')+'<span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span></a>'}
+el.innerHTML=h+'<a class="igl" href="'+u+'" target="_blank" rel="noopener">Watch on Instagram →</a>'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-note]');if(!b)return;setTimeout(function(){var d=document.getElementById('note-'+b.dataset.note);if(d)d.querySelectorAll('.igslot').forEach(build)},30)},true);
+document.querySelectorAll('dialog').forEach(function(d){new MutationObserver(function(){if(d.open)d.querySelectorAll('.igslot').forEach(build)}).observe(d,{attributes:true,attributeFilter:['open']})})})();</script>
 </body>
 </html>
