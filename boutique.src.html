@@ -2962,6 +2962,6 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-note
 document.querySelectorAll('dialog').forEach(function(d){new MutationObserver(function(){if(d.open)d.querySelectorAll('.igslot').forEach(build)}).observe(d,{attributes:true,attributeFilter:['open']})})})();</script>
 <script id="askjump-js">document.addEventListener('click',function(e){var a=e.target.closest('[data-askjump]');if(!a)return;e.preventDefault();var d=a.closest('dialog');if(d)d.close();
 function go(){var b=document.querySelector('main[data-page="mom"] .jumps [data-scroll=".momask"]');if(b)b.click();setTimeout(function(){var t=document.querySelector('#ask-form textarea');if(t)t.focus({preventScroll:true})},900)}
-if(document.documentElement.dataset.route!=='mom'){location.hash='#/mom';setTimeout(go,350)}else go()});</script>
+if(document.documentElement.dataset.route!=='mom'){var n=document.querySelector('header a[href="#/mom"],header a[href="/mom/"]');if(n)n.click();setTimeout(go,350)}else go()});</script>
 </body>
 </html>
