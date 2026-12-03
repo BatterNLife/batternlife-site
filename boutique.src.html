@@ -2601,13 +2601,12 @@ window.bnlSend=function(form,to,subject,fields,mailBody,okMsg){
   btn.disabled=true;btn.innerHTML='Sending…';done.hidden=true;
   var data={_subject:subject,_template:'table',_captcha:'false'};for(var k in fields)data[k]=fields[k];
   if(fields.Email)data._replyto=fields.Email;
-  function fallback(){done.innerHTML='<strong>Almost done!</strong> Your email app is opening with your message ready to send to '+to+'. Just press send.';done.hidden=false;
-    window.location.href='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(mailBody)}
+  function fallback(){done.innerHTML='<strong>Sorry, that didn&#39;t go through.</strong> Please try again in a moment. You can also message me on Instagram @batternlife.';done.hidden=false}
   var files=form.__bnlFiles||[],req;
   if(files.length){var fd=new FormData();for(var k2 in data)fd.append(k2,data[k2]);files.forEach(function(fl,i){fd.append('attachment'+(i?i+1:''),fl,fl.name)});req={method:'POST',headers:{Accept:'application/json'},body:fd}}
   else req={method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)};
   if(files.length)mailBody+='\n\n(Please attach your '+files.length+' inspiration photo'+(files.length>1?'s':'')+' to this email.)';
-  fetch('https://formsubmit.co/ajax/'+to,req)
+  fetch('https://formsubmit.co/ajax/'+(to==='batternlife@gmail.com'?'b501e8541710c3b57dc9ba938e0fd383':to),req)
    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
    .then(function(x){if(x.ok&&String(x.j.success)!=='false'){done.innerHTML=okMsg;done.hidden=false;form.reset();form.querySelectorAll('select').forEach(function(sl){sl.selectedIndex=0});if(form.__bnlClear)form.__bnlClear()}else fallback()})
    .catch(fallback).then(function(){btn.disabled=false;btn.innerHTML=label;done.scrollIntoView({behavior:'smooth',block:'center'})});
