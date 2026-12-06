@@ -3141,5 +3141,9 @@ var nx=document.createElement('button');nx.type='button';nx.className='ar';nx.in
 function go(i){var n=Math.ceil(cards().length/PER);pg=(i%n+n)%n;render()}
 new MutationObserver(function(){pg=0;render()}).observe(h,{attributes:true,attributeFilter:['data-mms']});
 new MutationObserver(render).observe(g,{childList:true});addEventListener('resize',render);setTimeout(render,60)})();</script>
+<script>
+(function(){function cen(b){var sec=b.closest('.wrap'),nav=b.closest('.rtabs');if(!sec||!nav)return;var hb=document.querySelector('header.bar'),ps=hb?getComputedStyle(hb).position:'',H=(ps=='fixed'||ps=='sticky')?hb.offsetHeight:0;var hd=sec.querySelector('.sec-head'),top0=(hd||nav).getBoundingClientRect().top,bot=sec.getBoundingClientRect().bottom,av=innerHeight-H,h=bot-top0;if(h>av){top0=nav.getBoundingClientRect().top-8;h=bot-top0}var gap=(av-h)/2,tg=Math.max(0,top0+scrollY-H-(gap>0?gap:8));if(Math.abs(tg-scrollY)>3)window.scrollTo({top:tg,behavior:'smooth'})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.favrev .rtabs .rt');if(!b)return;setTimeout(function(){cen(b)},80);setTimeout(function(){cen(b)},700)});})();
+</script>
 </body>
 </html>
