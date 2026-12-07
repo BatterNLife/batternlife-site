@@ -2106,6 +2106,40 @@ html[data-pbc="blush"]{--pbcol:#F7E4DC}html[data-pbc="rosecream"]{--pbcol:#F8EAE
 html[data-pbc] .lipx-album .stk span{background:var(--pbcol)!important}html[data-pbc] .mfe-rg .rcard{background:var(--pbcol)!important}
 .pbsw{flex-direction:column;align-items:stretch}.pbsw div{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.pbsw span{min-width:70px}
 html.pvm[data-route="mom"] .pbsw{display:flex}html:has(dialog[open]) .pbsw{display:none!important}</style>
+<style id="ugc-css">
+/* UGC portfolio on Work With Me (preview-only until approved) */
+.ugc{display:none}html.pvm .ugc{display:block}
+.ugc{margin:clamp(34px,5vw,60px) auto 0;max-width:1120px}
+.ugc + .ugc{margin-top:clamp(30px,4vw,48px)}
+.ugc-head{text-align:center;max-width:640px;margin:0 auto 22px}
+.ugc-head h2{font-family:var(--sans);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.08;margin:0 0 12px;color:var(--ink)}
+.ugc-head h2 .pop{color:var(--mahogany)}
+.ugc-head p{font-family:var(--text);color:var(--ink-soft);margin:0;font-size:1.02rem;line-height:1.6}
+.ugc-reels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.ugc-reel{position:relative;margin:0;aspect-ratio:9/16;overflow:hidden;background:var(--card);border:5px solid var(--card);box-shadow:0 12px 28px rgba(43,35,30,.16)}
+.ugc-reel img{display:block;width:100%;height:100%;object-fit:cover}
+.ugc-reel figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 11px;background:linear-gradient(180deg,rgba(43,35,30,0),rgba(43,35,30,.78));color:#fff;font-family:var(--sans)}
+.ugc-reel figcaption b{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#E6CD8E;margin-bottom:3px}
+.ugc-reel figcaption span{display:block;font-size:.86rem;font-weight:500;line-height:1.25}
+.ugc-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ugc-photos img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:5px solid var(--card);box-shadow:0 12px 28px rgba(43,35,30,.14)}
+.ugc-card{background:var(--card);box-shadow:0 22px 50px rgba(43,35,30,.14);padding:clamp(26px,4vw,46px)}
+.ugc-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 30px;list-style:none;margin:0;padding:0}
+.ugc-offers li{display:grid;grid-template-columns:42px 1fr;gap:4px 14px;align-items:start}
+.ugc-offers svg{grid-row:span 2;width:42px;height:42px;padding:9px;border-radius:50%;background:var(--blush);color:var(--mahogany)}
+.ugc-offers h3{margin:2px 0 0;font-family:var(--sans);font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ink)}
+.ugc-offers p{margin:0;font-family:var(--text);font-size:.92rem;line-height:1.5;color:var(--ink-soft)}
+.ugc-niche{margin:30px 0 0;padding-top:24px;border-top:1px solid var(--line);text-align:center}
+.ugc-niche b{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--mahogany);margin-bottom:12px}
+.ugc-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.ugc-chips span{font-family:var(--sans);font-size:.8rem;font-weight:500;letter-spacing:.06em;padding:7px 14px;border:1px solid var(--gold);background:#fff;color:var(--ink)}
+.ugc-rates{margin-top:26px;text-align:center}
+.ugc-rates p{margin:0 auto!important;max-width:none!important;text-align:center!important;font-family:var(--text);font-style:italic;color:var(--ink-soft)}
+.ugc-rates .duo-cta{margin-top:18px}
+.ugc-last{margin-bottom:clamp(34px,5vw,60px)!important}
+@media (max-width:900px){.ugc-reels{grid-template-columns:repeat(3,minmax(0,1fr))}.ugc-offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.ugc-reels{gap:8px}.ugc-reel{border-width:3px}.ugc-reel figcaption{padding:26px 6px 7px}.ugc-reel figcaption b{font-size:.5rem;letter-spacing:.12em}.ugc-reel figcaption span{font-size:.68rem}.ugc-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ugc-photos img{border-width:3px}.ugc-offers{grid-template-columns:1fr;gap:18px}.ugc-chips span{font-size:.72rem;padding:6px 10px}}
+</style>
 </head>
 <body>
 
@@ -2587,6 +2621,23 @@ html.pvm[data-route="mom"] .pbsw{display:flex}html:has(dialog[open]) .pbsw{displ
         <h2>Let's work <span class="pop">together!</span></h2>
         <p>Life isn't always perfectly decorated, but there's always something sweet in the mix.</p>
       </div>
+    </div>
+  </div>
+  
+  <div class="ugc">
+    <div class="ugc-head"><span class="kicker">UGC Portfolio</span><h2>Content <span class="pop">Samples</span></h2><p>Short-form content made in a real kitchen, with a real family. Here's a taste of what I create.</p></div>
+    <div class="ugc-reels"><figure class="ugc-reel"><img src="@@ll_mixer_pink@@" alt="" loading="lazy"><figcaption><b>Product demo</b><span>My go-to stand mixer</span></figcaption></figure><figure class="ugc-reel"><img src="@@note_crumb@@" alt="" loading="lazy"><figcaption><b>How-to</b><span>Crumb coating a cake</span></figcaption></figure><figure class="ugc-reel"><img src="@@ll_skincare@@" alt="" loading="lazy"><figcaption><b>Routine</b><span>Evening skincare</span></figcaption></figure><figure class="ugc-reel"><img src="@@ll_stroller@@" alt="" loading="lazy"><figcaption><b>Mom &amp; baby</b><span>Stroller walk-through</span></figcaption></figure><figure class="ugc-reel"><img src="@@ll_pocket3@@" alt="" loading="lazy"><figcaption><b>Unboxing</b><span>Creator gear first look</span></figcaption></figure><figure class="ugc-reel"><img src="@@note_colors@@" alt="" loading="lazy"><figcaption><b>Voiceover + B-roll</b><span>Mixing buttercream colors</span></figcaption></figure></div>
+  </div>
+  <div class="ugc">
+    <div class="ugc-head"><span class="kicker">Photography</span><h2>Product <span class="pop">Photos</span></h2></div>
+    <div class="ugc-photos"><img src="@@ll_diaperbag@@" alt="Quilted diaper bag styled on a wooden table" loading="lazy"><img src="@@ll_highchair@@" alt="High chair in a bright kitchen" loading="lazy"><img src="@@ll_doughbowl@@" alt="Dough bowl with neutral decor" loading="lazy"><img src="@@ll_puffs@@" alt="Organic baby puffs styled on marble" loading="lazy"></div>
+  </div>
+  <div class="ugc ugc-last">
+    <div class="ugc-card">
+      <div class="ugc-head"><span class="kicker">Services</span><h2>What I <span class="pop">Create</span></h2></div>
+      <ul class="ugc-offers"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><h3>UGC Videos</h3><p>Short vertical videos for your ads, website and social.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><h3>Product Photography</h3><p>Bright, styled photos of your product in a real home.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v8l9 4 9-4V8"/><path d="M12 12v8"/></svg><h3>Unboxings &amp; First Looks</h3><p>Honest first impressions and reactions on camera.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c-4 0-5-5-5-8a5 5 0 0 1 10 0c0 3-1 8-5 8z"/><path d="M12 14c-1.5 0-2-5-2-8M12 14c1.5 0 2-5 2-8"/></svg><h3>Recipes &amp; Tutorials</h3><p>Step-by-step baking and how-to content.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3>Voiceovers</h3><p>Warm, natural narration over lifestyle footage.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><h3>Reviews &amp; Features</h3><p>Product features for the things I truly love and use.</p></li></ul>
+      <div class="ugc-niche"><b>Content I specialize in</b><div class="ugc-chips"><span>Baking &amp; Desserts</span><span>Motherhood &amp; Family</span><span>Home &amp; Kitchen</span><span>Baby &amp; Kids</span><span>Homeschool</span></div></div>
+      <div class="ugc-rates"><p>Rates available on request.</p><div class="duo-cta"><a class="btn solid" href="/batternlife-media-kit.pdf" target="_blank" rel="noopener">Download Media Kit <span aria-hidden="true">→</span></a><a class="btn solid" href="#contact-form" data-ugcform>Let's Collab <span aria-hidden="true">→</span></a></div></div>
     </div>
   </div>
   <form class="cform cform-inline" id="contact-form" novalidate>
@@ -3148,5 +3199,6 @@ new MutationObserver(render).observe(g,{childList:true});addEventListener('resiz
 (function(){function cen(b){var sec=b.closest('.wrap'),nav=b.closest('.rtabs');if(!sec||!nav)return;var hb=document.querySelector('header.bar'),ps=hb?getComputedStyle(hb).position:'',H=(ps=='fixed'||ps=='sticky')?hb.offsetHeight:0;var hd=sec.querySelector('.sec-head'),top0=(hd||nav).getBoundingClientRect().top,bot=sec.getBoundingClientRect().bottom,av=innerHeight-H,h=bot-top0;if(h>av){top0=nav.getBoundingClientRect().top-8;h=bot-top0}var gap=(av-h)/2,tg=Math.max(0,top0+scrollY-H-(gap>0?gap:8));if(Math.abs(tg-scrollY)>3)window.scrollTo({top:tg,behavior:'smooth'})}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.favrev .rtabs .rt');if(!b)return;setTimeout(function(){cen(b)},80);setTimeout(function(){cen(b)},700)});})();
 </script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ugcform]');if(!a)return;e.preventDefault();var f=document.getElementById('contact-form');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})});</script>
 </body>
 </html>
