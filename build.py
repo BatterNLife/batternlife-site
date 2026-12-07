@@ -105,6 +105,7 @@ def seo_head(name):
 <script type="application/ld+json">{json.dumps(SCHEMA)}</script>'''
 def build_site():
     html,files=build('files')
+    html=html.replace('src="media/','src="/media/')
     html=html.replace('src="img/','src="/img/').replace('href="img/','href="/img/').replace(', img/',', /img/').replace('"img/','"/img/').replace("url(\"img/","url(\"/img/").replace('imagesrcset="img/','imagesrcset="/img/')
     html=re.sub(r'href="#/(\w*)"',lambda m:'href="/%s"'%(m.group(1)+'/' if m.group(1) else ''),html)
     i=html.index(ROUTER_OLD_START); j=html.index("window.addEventListener('hashchange',route);route();",i); j=html.index('})();',j)+len('})();')

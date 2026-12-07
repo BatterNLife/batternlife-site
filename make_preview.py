@@ -9,3 +9,6 @@ os.makedirs('pv/img',exist_ok=True)
 for k,f in files.items(): shutil.copy(f,'pv/img/'+k+'.webp')
 open('pv/index.html','w').write(html)
 print('preview html KB',len(html)//1024,'images',len(files))
+if os.path.isdir('media'):
+    os.makedirs('pv/media',exist_ok=True)
+    for f in os.listdir('media'): shutil.copy('media/'+f,'pv/media/'+f)
