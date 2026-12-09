@@ -2163,6 +2163,13 @@ html:not(.pvm) .cjumps{display:none!important}
 .cjumps .jl:nth-child(5){background:var(--gold);color:var(--ink);transform:rotate(2deg)}
 .cjumps .jl:nth-child(5) svg{color:var(--ink)}
 @media (max-width:700px){.cjumps .jl:nth-child(5){grid-column:1/-1;justify-self:center;min-width:50%}}
+
+.ugc-reel{display:flex;flex-direction:column}
+.ugc-reel img,.ugc-vid video{flex:1;min-height:0;height:auto!important}
+.ugc-reel figcaption{position:static!important;background:var(--card)!important;padding:9px 4px 4px!important;color:var(--ink)!important}
+.ugc-reel figcaption b{color:var(--mahogany)!important}
+.ugc-reel figcaption span{color:var(--ink)!important}
+@media (max-width:600px){.ugc-reel figcaption{padding:6px 2px 2px!important}}
 </style>
 </head>
 <body>
