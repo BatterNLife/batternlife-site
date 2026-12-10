@@ -2979,7 +2979,7 @@ addEventListener('hashchange',function(){if(location.hash.indexOf('#/contact')==
 </script>
 <script>
 document.querySelectorAll('[data-scroll]').forEach(function(a){a.addEventListener('click',function(){var sel=a.dataset.scroll;setTimeout(function(){var t=document.querySelector(sel),hb=document.querySelector('header.bar'),H=hb?hb.offsetHeight:0;if(!t)return;
-if(true){if(sel!=='.notesp')t=document.querySelector('main[data-page="mom"] '+sel)||t;var c=t.querySelector('.wrap')||t,r=c.getBoundingClientRect(),av=innerHeight-H,gap=(av-r.height)/2;window.scrollTo({top:r.top+scrollY-H-(gap>0?gap:12),behavior:'smooth'});return}
+if(true){if(sel!=='.notesp')t=document.querySelector('main[data-page="mom"] '+sel)||t;var c=t.querySelector('.wrap')||t,r=c.getBoundingClientRect(),av=innerHeight-H;r={top:r.top,height:r.height};if(a.closest('.cjumps')&&r.height>av-24){var kids=[].slice.call((t.querySelector('.ugc-card')||t).children),best=0;kids.forEach(function(k){var kb=k.getBoundingClientRect().bottom-r.top;if(kb<=av-24&&kb>best)best=kb});if(best>=av*.5)r.height=best}var gap=(av-r.height)/2;window.scrollTo({top:r.top+scrollY-H-(gap>0?gap:12),behavior:'smooth'});return}
 window.scrollTo({top:t.getBoundingClientRect().top+scrollY-H,behavior:'smooth'})},150)})});
 </script>
 <script>
