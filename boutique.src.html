@@ -2170,6 +2170,17 @@ html:not(.pvm) .cjumps{display:none!important}
 .ugc-reel figcaption b{color:var(--mahogany)!important}
 .ugc-reel figcaption span{color:var(--ink)!important}
 @media (max-width:600px){.ugc-reel figcaption{padding:6px 2px 2px!important}}
+
+.ugc-brands{border:2.25px solid var(--gold)!important;border-top-width:2.25px!important;border-bottom-width:2.25px!important}
+.ugc-brands b{display:inline-block!important;position:relative;z-index:0;font-size:.8rem!important;letter-spacing:.2em!important;padding:5px 13px 4px;margin-bottom:9px!important;color:var(--ink)!important}
+.ugc-brands b::before{content:"";position:absolute;inset:0;border:1px solid var(--gold);opacity:.5;z-index:-1}
+.ugc-brands b i{font-style:normal;color:var(--mahogany)}
+.ugc-brands span{font-weight:450!important;color:var(--ink)!important}
+.ugc-brands div+div{border-left:0!important;position:relative}
+.ugc-brands div+div::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1.5px;background:var(--gold);opacity:.85}
+@media (max-width:600px){.ugc-brands div+div::before{top:0;bottom:auto;left:22%;right:22%;width:auto;height:1.5px}.ugc-brands div+div{border-top:0!important}}
+.ugc-brands .nw{font-style:normal;white-space:nowrap}
+@media (min-width:601px){.ugc-brands{grid-template-columns:1.7fr 1fr!important;max-width:980px!important}}
 </style>
 </head>
 <body>
@@ -2659,7 +2670,7 @@ html:not(.pvm) .cjumps{display:none!important}
   <div class="ugc ugc-samples">
     <div class="ugc-head"><span class="kicker">UGC Portfolio</span><h2>Content <span class="pop">Samples</span></h2><p>12+ years of creating content, now made in a real kitchen with a real family. Here's a taste of what I create.</p></div>
     <div class="ugc-reels"><figure class="ugc-reel ugc-vid"><video src="media/wilton-unboxing.mp4" poster="@@ugc_wilton@@" muted loop playsinline preload="none" aria-label="Wilton holiday baking unboxing video"></video><button type="button" class="ugc-snd" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M17 9l4 6M21 9l-4 6"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button><figcaption><b>Unboxing · Wilton</b><span>Holiday baking unboxing</span></figcaption></figure><figure class="ugc-reel"><img src="@@ll_mixer_pink@@" alt="" loading="lazy"><figcaption><b>Product demo</b><span>My go-to stand mixer</span></figcaption></figure><figure class="ugc-reel"><img src="@@note_crumb@@" alt="" loading="lazy"><figcaption><b>How-to</b><span>Crumb coating a cake</span></figcaption></figure><figure class="ugc-reel"><img src="@@ll_skincare@@" alt="" loading="lazy"><figcaption><b>Routine</b><span>Evening skincare</span></figcaption></figure><figure class="ugc-reel"><img src="@@ll_stroller@@" alt="" loading="lazy"><figcaption><b>Mom &amp; baby</b><span>Stroller walk-through</span></figcaption></figure><figure class="ugc-reel ugc-vid"><video src="media/top-firstbday.mp4" poster="@@ugc_top_firstbday@@" muted loop playsinline preload="none" aria-label="Julianna&#39;s first birthday cake voiceover video"></video><button type="button" class="ugc-snd" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M17 9l4 6M21 9l-4 6"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button><figcaption><b>Voiceover</b><span>Julianna's first birthday cake</span></figcaption></figure></div>
-    <div class="ugc-brands"><div><b>Companies I've worked with</b><span>Wilton · Reese's · Victoria's Secret · Mary Kay · SheaMoisture · Suave · Goody · City Color Cosmetics · em cosmetics · Boldify · FabKids</span></div><div><b>Creator programs</b><span>Amazon Influencer Program · Influenster</span></div></div>
+    <div class="ugc-brands"><div><b>Companies I've <i>worked with</i></b><span><em class="nw">Wilton</em> · <em class="nw">Reese's</em> · <em class="nw">Victoria's Secret</em> · <em class="nw">Mary Kay</em> · <em class="nw">SheaMoisture</em> · <em class="nw">Suave</em> · <em class="nw">Goody</em> · <em class="nw">City Color Cosmetics</em> · <em class="nw">em cosmetics</em> · <em class="nw">Boldify</em> · <em class="nw">FabKids</em></span></div><div><b>Creator <i>programs</i></b><span>Amazon Influencer Program · Influenster</span></div></div>
   </div>
   <div class="ugc ugc-topsec">
     <div class="ugc-head"><span class="kicker">Proven Reach</span><h2>Top <span class="pop">Performing</span> Reels</h2><p>My most-watched reels on Instagram. Tap a video for sound.</p></div>
