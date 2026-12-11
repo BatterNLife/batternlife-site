@@ -2125,7 +2125,10 @@ html.pvm[data-route="mom"] .pbsw{display:flex}html:has(dialog[open]) .pbsw{displ
 .ugc-reel figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 11px;background:linear-gradient(180deg,rgba(43,35,30,0),rgba(43,35,30,.78));color:#fff;font-family:var(--sans)}
 .ugc-reel figcaption b{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#E6CD8E;margin-bottom:3px}
 .ugc-reel figcaption span{display:block;font-size:.86rem;font-weight:500;line-height:1.25}
-html.pvm section.contactp .cbody{display:flex;flex-direction:column}html.pvm section.contactp .community{flex:1;display:flex;flex-direction:column;justify-content:center}
+html.pvm section.contactp .cphoto{display:none}html.pvm section.contactp .cbox{grid-template-columns:1fr!important;box-shadow:none}html.pvm section.contactp .cbox::before{display:none}
+html.pvm section.contactp .community{display:grid!important;grid-template-columns:auto 1fr;align-items:center;gap:clamp(20px,4vw,48px);padding:clamp(20px,3vw,30px) clamp(22px,4vw,44px)!important;margin:0!important}
+html.pvm section.contactp .community h3{margin:0!important;text-align:left;line-height:1.05}html.pvm section.contactp .community h3 small{display:block}
+@media (max-width:700px){html.pvm section.contactp .community{grid-template-columns:1fr;text-align:center}html.pvm section.contactp .community h3{text-align:center}html.pvm section.contactp .community h3 small{display:inline;margin-right:.3em}}
 .ugc-brandsec{margin-top:clamp(20px,3vw,30px)!important}.ugc-brandsec .ugc-brands{margin-top:0;max-width:none!important}
 .ugc-brands div{padding:11px 16px 12px!important}.ugc-brands b{margin-bottom:6px!important;font-size:.74rem!important;padding:4px 11px 3px!important}.ugc-brands span{font-size:1.05rem!important;line-height:1.4!important}
 .ugc-samples .ugc-photos{max-width:820px;margin-left:auto;margin-right:auto}
@@ -2200,24 +2203,7 @@ html:not(.pvm) .cjumps{display:none!important}
 .ugc-photos img{border-color:#FBF6EE!important}
 .ugc-brands,.ugc-card{background:#FBF6EE!important}
 .ugc-card{border:1.75px solid var(--gold)}
-.ugc-offers svg{background:#E3CD9B!important;color:var(--ink)!important}
-</style>
-<style id="wcsw-css">
-.wcsw{position:fixed;left:14px;bottom:14px;z-index:60;display:none;flex-wrap:wrap;align-items:center;gap:4px;background:var(--ink);color:#fff;padding:6px;font-family:var(--sans);font-size:.72rem;box-shadow:0 8px 22px rgba(0,0,0,.25);max-width:calc(100vw - 28px)}
-.wcsw span{padding:0 8px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
-.wcsw button{font:inherit;border:0;background:transparent;color:#fff;padding:6px 10px;cursor:pointer}
-.wcsw button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
-html.pvm[data-route="contact"] .wcsw{display:flex}html:has(dialog[open]) .wcsw{display:none!important}
-html[data-wic="blush"] .ugc-servsec .ugc-card{background:#F3E1DA!important}
-html[data-wic="blush"] .ugc-servsec .ugc-offers svg{background:#85524D!important;color:#FBF6EE!important}
-html[data-wic="rose"] .ugc-servsec .ugc-offers svg{background:#996661!important;color:#fff!important}
-html[data-wic="outline"] .ugc-servsec .ugc-offers svg{background:#fff!important;color:#85524D!important;box-shadow:inset 0 0 0 1.5px var(--gold)}
-html[data-wic="deep"] .ugc-servsec .ugc-card{background:#85524D!important;border-color:#85524D!important}
-html[data-wic="deep"] .ugc-servsec .ugc-head h2,html[data-wic="deep"] .ugc-servsec .ugc-offers h3{color:#FBF6EE!important}
-html[data-wic="deep"] .ugc-servsec .ugc-head h2 .pop,html[data-wic="deep"] .ugc-servsec .kicker{color:var(--gold)!important}
-html[data-wic="deep"] .ugc-servsec .ugc-offers p,html[data-wic="deep"] .ugc-servsec .ugc-rates p{color:#F1E3DE!important}
-html[data-wic="deep"] .ugc-servsec .ugc-offers svg{background:var(--gold)!important;color:var(--ink)!important}
-html[data-wic="deep"] .ugc-servsec .ugc-niche{border-top-color:rgba(255,255,255,.2)!important}
+.ugc-offers svg{background:#996661!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -3288,7 +3274,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 </script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ugcform]');if(!a)return;e.preventDefault();var f=document.getElementById('contact-form');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})});</script>
 <script>(function(){var v=document.querySelectorAll('.ugc-vid video');if(!v.length)return;var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){var p=x.play();if(p&&p.catch)p.catch(function(){})}else x.pause()})},{threshold:.4}):null;v.forEach(function(x){if(io)io.observe(x);var f=x.closest('.ugc-vid'),b=f.querySelector('.ugc-snd');function t(){x.muted=!x.muted;f.classList.toggle('snd',!x.muted);b.setAttribute('aria-label',x.muted?'Turn sound on':'Turn sound off');if(x.paused){var p=x.play();if(p&&p.catch)p.catch(function(){})}}b.addEventListener('click',function(e){e.stopPropagation();t()});x.addEventListener('click',t)})})();</script>
-<div class="wcsw" role="group" aria-label="What I Create colors"><span>What I Create</span><button type="button" data-v="" aria-pressed="true">Cream (now)</button><button type="button" data-v="blush">Blush</button><button type="button" data-v="rose">Rose icons</button><button type="button" data-v="outline">Gold outline</button><button type="button" data-v="deep">Deep rose</button></div>
-<script>(function(){var w=document.querySelector('.wcsw');if(!w)return;w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.v;if(v)document.documentElement.setAttribute('data-wic',v);else document.documentElement.removeAttribute('data-wic');[].forEach.call(w.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})})();</script>
 </body>
 </html>
