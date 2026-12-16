@@ -2297,21 +2297,7 @@ html.pvm main[data-page="contact"] .mf-side{background:#F0DBD3!important;color:#
 html.pvm main[data-page="contact"] .cform-inline{background:#E6C8BD!important;background-image:none!important}
 html.pvm main[data-page="contact"] .mf-head{text-align:center!important;margin:56px auto 0!important;max-width:none!important;width:100%}html.pvm main[data-page="contact"] .mf-head h2{display:table!important;margin:0 auto!important}html.pvm main[data-page="contact"] .mf-head+.mf-wrap{margin-top:22px!important}html.pvm main[data-page="contact"] .mf-wrap .cform h3{display:none!important}html.pvm main[data-page="contact"] .mf-wrap .cform-inline{padding-top:30px!important}
 </style>
-<style id="svm-css">
-@media (max-width:620px){
-html.pvm main[data-page="contact"] .ugc-servsec .ugc-card{padding:22px 18px 22px!important}
-html.pvm main[data-page="contact"] .ugc-servsec .ugc-head{margin-bottom:16px!important}
-html.pvm main[data-page="contact"] .ugc-offers{gap:12px!important}
-html.pvm main[data-page="contact"] .ugc-offers li{grid-template-columns:36px 1fr;gap:2px 12px}
-html.pvm main[data-page="contact"] .ugc-offers svg{width:36px;height:36px;padding:8px}
-html.pvm main[data-page="contact"] .ugc-offers h3{font-size:.78rem;margin:0}
-html.pvm main[data-page="contact"] .ugc-offers p{font-size:.86rem;line-height:1.4}
-html.pvm main[data-page="contact"] .ugc-rates{margin-top:16px}
-html.pvm main[data-page="contact"] .ugc-rates p{font-size:.95rem!important}
-html.pvm main[data-page="contact"] .ugc-rates .duo-cta{margin-top:12px;gap:8px!important}
-html.pvm main[data-page="contact"] .ugc-rates .duo-cta .btn{padding-top:12px!important;padding-bottom:12px!important}
-}
-</style>
+<style id="svm-css">@media (max-width:620px){html.pvm main[data-page="contact"] .ugc-offers{gap:10px!important}html.pvm main[data-page="contact"] .ugc-rates{margin-top:16px}html.pvm main[data-page="contact"] .ugc-rates .duo-cta{margin-top:12px}html.pvm main[data-page="contact"] .ugc-servsec .ugc-card{padding-bottom:16px!important}}</style>
 </head>
 <body>
 
@@ -3105,7 +3091,7 @@ addEventListener('hashchange',function(){if(location.hash.indexOf('#/contact')==
 </script>
 <script>
 document.querySelectorAll('[data-scroll]').forEach(function(a){a.addEventListener('click',function(){var sel=a.dataset.scroll;setTimeout(function(){var t=document.querySelector(sel),hb=document.querySelector('header.bar'),H=hb?hb.offsetHeight:0;if(!t)return;
-if(a.closest('.cjumps')&&innerWidth<=820){var hd=t.querySelector('.ugc-card')||(t.tagName==='FORM'?t:null)||t.querySelector('.ugc-head')||t;var HH=(hb&&/sticky|fixed/.test(getComputedStyle(hb).position))?H:0;window.scrollTo({top:hd.getBoundingClientRect().top+scrollY-HH-14,behavior:'smooth'});return}
+if(a.closest('.cjumps')&&innerWidth<=820){var hd=(sel==='.ugc-servsec'&&t.querySelector('.ugc-head h2'))||t.querySelector('.ugc-card')||(t.tagName==='FORM'?t:null)||t.querySelector('.ugc-head')||t;var HH=(hb&&/sticky|fixed/.test(getComputedStyle(hb).position))?H:0;window.scrollTo({top:hd.getBoundingClientRect().top+scrollY-HH-(sel==='.ugc-servsec'?6:14),behavior:'smooth'});return}
 if(true){if(sel!=='.notesp')t=document.querySelector('main[data-page="mom"] '+sel)||t;var c=t.querySelector('.wrap')||t,r=c.getBoundingClientRect(),av=innerHeight-H;r={top:r.top,height:r.height};if(a.closest('.cjumps')&&r.height>av-24){var kids=[].slice.call((t.querySelector('.ugc-card')||t).children),best=0;kids.forEach(function(k){var kb=k.getBoundingClientRect().bottom-r.top;if(kb<=av-24&&kb>best)best=kb});if(best>=av*.5)r.height=best}var gap=(av-r.height)/2;window.scrollTo({top:r.top+scrollY-H-(gap>0?gap:12),behavior:'smooth'});return}
 window.scrollTo({top:t.getBoundingClientRect().top+scrollY-H,behavior:'smooth'})},150)})});
 </script>
