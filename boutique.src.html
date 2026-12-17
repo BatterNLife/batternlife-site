@@ -2298,24 +2298,10 @@ html.pvm main[data-page="contact"] .cform-inline{background:#E6C8BD!important;ba
 html.pvm main[data-page="contact"] .mf-head{text-align:center!important;margin:56px auto 0!important;max-width:none!important;width:100%}html.pvm main[data-page="contact"] .mf-head h2{display:table!important;margin:0 auto!important}html.pvm main[data-page="contact"] .mf-head+.mf-wrap{margin-top:22px!important}html.pvm main[data-page="contact"] .mf-wrap .cform h3{display:none!important}html.pvm main[data-page="contact"] .mf-wrap .cform-inline{padding-top:30px!important}
 </style>
 <style id="svm-css">@media (max-width:620px){html.pvm main[data-page="contact"] .ugc-offers{gap:10px!important}html.pvm main[data-page="contact"] .ugc-rates{margin-top:16px}html.pvm main[data-page="contact"] .ugc-rates .duo-cta{margin-top:12px}html.pvm main[data-page="contact"] .ugc-servsec .ugc-card{padding-bottom:16px!important}}</style>
-<style id="slsw-css">
-html.pvm main[data-page="contact"] .ugc-head h2{background:transparent!important}
-html.pvm[data-ts="mid"] main[data-page="contact"] .ugc-head h2{border-width:1.85px!important}
-html.pvm[data-tf="lora"] main[data-page="contact"] .ugc-head h2{font-family:var(--text)!important;font-weight:500!important;letter-spacing:.06em!important}
-html.pvm[data-tf="lorat"] main[data-page="contact"] .ugc-head h2{font-family:var(--text)!important;font-weight:500!important;text-transform:none!important;letter-spacing:.01em!important}
-html.pvm[data-tf="jlight"] main[data-page="contact"] .ugc-head h2{font-weight:400!important}
-html.pvm[data-tf="jbold"] main[data-page="contact"] .ugc-head h2{font-weight:620!important;letter-spacing:.06em!important}
-html.pvm[data-tf="jwide"] main[data-page="contact"] .ugc-head h2{font-weight:450!important;letter-spacing:.16em!important;font-size:clamp(1.45rem,2.5vw,1.9rem)!important}
-html.pvm[data-tf="jtitle"] main[data-page="contact"] .ugc-head h2{text-transform:none!important;letter-spacing:.02em!important;font-weight:500!important}
-html.pvm[data-tf="mix"] main[data-page="contact"] .ugc-head h2 .pop{font-family:var(--text);font-weight:500;letter-spacing:.06em}
-html.pvm[data-ts="thin"] main[data-page="contact"] .ugc-head h2{border-width:1.25px!important}
-.slsw{position:fixed;left:14px;bottom:14px;z-index:61;display:none;flex-direction:column;gap:3px;background:#2B231E;color:#fff;padding:6px;font-family:var(--sans);font-size:.7rem;box-shadow:0 8px 22px rgba(0,0,0,.25);max-width:calc(100vw - 28px)}
-.slsw div{display:flex;flex-wrap:wrap;align-items:center;gap:3px}
-.slsw span{padding:0 8px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;min-width:84px}
-.slsw button{font:inherit;border:0;background:transparent;color:#fff;padding:5px 8px;cursor:pointer}
-.slsw button[aria-pressed="true"]{background:#D9BF84;color:#2B231E}
-html.pvm[data-route="contact"] .slsw{display:flex}
-html:has(.cslb.open) .slsw{display:none}
+<style id="sl-css">
+html.pvm main[data-page="contact"] .ugc-head h2{background:transparent!important;border-width:1.85px!important;font-size:var(--h2)!important;font-weight:600!important;letter-spacing:.02em!important}
+html.pvm :is(.sec-head h2,.mfx-main h2,h2.story-title){display:inline-block;text-wrap:balance;border:1.85px solid var(--gold);padding:.2em .9em .15em}
+@media (min-width:821px){html.pvm :is(.sec-head,.ugc-head){max-width:1000px!important}html.pvm :is(.sec-head,.ugc-head)>p{max-width:660px;margin-left:auto;margin-right:auto}}
 </style>
 </head>
 <body>
@@ -3399,7 +3385,6 @@ r.querySelector('.cs-prev').onclick=function(){go(i-1)};r.querySelector('.cs-nex
 <script>(function(){var lb=document.querySelector('.cslb');if(!lb)return;var ims=[].slice.call(document.querySelectorAll('.cs-page img')),big=lb.querySelector('img'),ct=lb.querySelector('.lb-count'),i=0;function show(n){i=(n+ims.length)%ims.length;var s=ims[i];big.src=s.currentSrc||s.src;big.alt=s.alt;ct.textContent=(i+1)+' / '+ims.length}function open(n){show(n);lb.classList.add('open');lb.querySelector('.lb-next').focus()}function close(){lb.classList.remove('open')}ims.forEach(function(im,k){im.addEventListener('click',function(){open(k)})});lb.querySelector('.lb-x').onclick=close;lb.querySelector('.lb-prev').onclick=function(){show(i-1)};lb.querySelector('.lb-next').onclick=function(){show(i+1)};lb.addEventListener('click',function(e){if(e.target===lb)close()});document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(i+1);else if(e.key==='ArrowLeft')show(i-1)});var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null})})();</script>
 
 
-<div class="slsw" role="group" aria-label="Section title options"><div data-k="ts"><span>Border</span><button type="button" data-v="thin" aria-pressed="false">Thin</button><button type="button" data-v="mid" aria-pressed="false">In between</button><button type="button" data-v="" aria-pressed="true">Box (now)</button></div><div data-k="tf"><span>Font</span><button type="button" data-v="" aria-pressed="true">Jost (now)</button><button type="button" data-v="jlight" aria-pressed="false">Jost lighter</button><button type="button" data-v="jbold" aria-pressed="false">Jost bolder</button><button type="button" data-v="jwide" aria-pressed="false">Jost wide spaced</button><button type="button" data-v="jtitle" aria-pressed="false">Jost not all caps</button><button type="button" data-v="lora" aria-pressed="false">Lora caps</button><button type="button" data-v="lorat" aria-pressed="false">Lora not all caps</button><button type="button" data-v="mix" aria-pressed="false">Jost + Lora word</button></div></div>
-<script>(function(){var w=document.querySelector('.slsw');if(!w)return;w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var g=b.parentNode,k='data-'+g.dataset.k,v=b.dataset.v;if(v)document.documentElement.setAttribute(k,v);else document.documentElement.removeAttribute(k);[].forEach.call(g.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})})();</script>
+
 </body>
 </html>
