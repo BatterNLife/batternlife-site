@@ -2299,16 +2299,9 @@ html.pvm main[data-page="contact"] .mf-head{text-align:center!important;margin:5
 </style>
 <style id="svm-css">@media (max-width:620px){html.pvm main[data-page="contact"] .ugc-offers{gap:10px!important}html.pvm main[data-page="contact"] .ugc-rates{margin-top:16px}html.pvm main[data-page="contact"] .ugc-rates .duo-cta{margin-top:12px}html.pvm main[data-page="contact"] .ugc-servsec .ugc-card{padding-bottom:16px!important}}</style>
 <style id="sl-css">
-html.pvm main :is(.sec-head h2,.mfx-main h2,h2.story-title,main[data-page="contact"] .ugc-head h2){display:inline-block!important;font-family:var(--sans)!important;font-size:clamp(1.75rem,3vw,2.3rem)!important;font-weight:500!important;letter-spacing:.05em!important;text-transform:uppercase!important;color:#2B231E!important;background:transparent!important;border:1.85px solid #BE9B5B!important;box-shadow:4.5px 4.5px 0 0 color-mix(in srgb,#BE9B5B var(--tso,55%),transparent);padding:.2em .9em .15em!important;text-wrap:balance}
+html.pvm main :is(.sec-head h2,.mfx-main h2,h2.story-title,main[data-page="contact"] .ugc-head h2){display:inline-block!important;font-family:var(--sans)!important;font-size:clamp(1.75rem,3vw,2.3rem)!important;font-weight:500!important;letter-spacing:.05em!important;text-transform:uppercase!important;color:#2B231E!important;background:transparent!important;border:1.85px solid #BE9B5B!important;box-shadow:4.5px 4.5px 0 0 color-mix(in srgb,#BE9B5B 60%,transparent);padding:.2em .9em .15em!important;text-wrap:balance}
 html.pvm main :is(.sec-head h2,.mfx-main h2,h2.story-title,main[data-page="contact"] .ugc-head h2) .pop{color:#996661!important}
 @media (min-width:821px){html.pvm main :is(.sec-head,.ugc-head){max-width:1000px!important}html.pvm main :is(.sec-head,.ugc-head)>p{max-width:660px;margin-left:auto;margin-right:auto}}
-</style>
-<style id="shsw-css">
-
-html.pvm[data-tso="60"] main :is(.sec-head h2,.mfx-main h2,h2.story-title,main[data-page="contact"] .ugc-head h2){--tso:60%}html.pvm[data-tso="65"] main :is(.sec-head h2,.mfx-main h2,h2.story-title,main[data-page="contact"] .ugc-head h2){--tso:65%}
-.shsw{position:fixed;left:14px;bottom:14px;z-index:61;display:none;flex-direction:column;align-items:flex-start;gap:3px;background:#2B231E;color:#fff;padding:6px;font-family:var(--sans);font-size:.72rem;box-shadow:0 8px 22px rgba(0,0,0,.25)}
-.shsw span{padding:0 8px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}.shsw button{font:inherit;border:0;background:transparent;color:#fff;padding:5px 9px;cursor:pointer}.shsw button[aria-pressed="true"]{background:#D9BF84;color:#2B231E}
-html.pvm .shsw{display:flex}.shsw div{display:flex;align-items:center;gap:3px}.shsw span{min-width:78px}html:has(.cslb.open) .shsw{display:none}
 </style>
 </head>
 <body>
@@ -3393,7 +3386,6 @@ r.querySelector('.cs-prev').onclick=function(){go(i-1)};r.querySelector('.cs-nex
 
 
 
-<div class="shsw" role="group" aria-label="Title shadow opacity"><div data-k="tso"><span>Opacity</span><button type="button" data-v="" aria-pressed="true">55%</button><button type="button" data-v="60" aria-pressed="false">60%</button><button type="button" data-v="65" aria-pressed="false">65%</button></div></div>
-<script>(function(){var w=document.querySelector('.shsw');if(!w)return;w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var g=b.parentNode,k='data-'+g.dataset.k,v=b.dataset.v,h=document.documentElement;if(v)h.setAttribute(k,v);else h.removeAttribute(k);[].forEach.call(g.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})})();</script>
+
 </body>
 </html>
