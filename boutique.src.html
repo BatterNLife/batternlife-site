@@ -2922,9 +2922,9 @@ d.addEventListener('click',function(e){if(e.target===d)d.close()});
 d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
 var sx=null;d.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});d.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(k+(dx<0?1:-1));sx=null})})();</script>
 <script>(function(){var w=document.querySelector('.rv-wrap'),g=w&&w.querySelector('.rgrid');if(!g)return;var cards=[].slice.call(g.querySelectorAll('.rcard')),cat='all',pg=0,showAll=false,dots=w.querySelector('.rv-dots'),pv=w.querySelector('.rv-arr.p'),nx=w.querySelector('.rv-arr.n'),more=w.querySelector('.rv-more');
-function vis(){return cards.filter(function(c){return cat==='all'||c.dataset.cat===cat})}
+function allOrder(){var seen={},first=[],rest=[];cards.forEach(function(c){if(!seen[c.dataset.cat]){seen[c.dataset.cat]=1;first.push(c)}else rest.push(c)});return first.concat(rest)}function vis(){return cat==='all'?allOrder():cards.filter(function(c){return c.dataset.cat===cat})}
 function per(){var x=document.documentElement.dataset.llx;return x==='feat'?5:x==='rows'?3:6}
-function render(){var m=w.dataset.rs,v=vis(),n=Math.max(1,Math.ceil(v.length/per()));if(pg>=n)pg=0;
+function render(){var m=w.dataset.rs,v=vis(),n=Math.max(1,Math.ceil(v.length/per()));if(pg>=n)pg=0;(cat==='all'?v:cards).forEach(function(x){g.appendChild(x)});
  cards.forEach(function(c){var i=v.indexOf(c),show=i>-1;if(show&&(m==='fade'))show=Math.floor(i/per())===pg;if(show&&m==='more'&&!showAll)show=i<per();c.hidden=!show});
  dots.innerHTML='';if(m==='carousel'||m==='fade'){for(var i=0;i<n;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Page '+(i+1));b.setAttribute('aria-current',i===pg?'true':'false');(function(i){b.onclick=function(){go(i)}})(i);dots.appendChild(b)}}
  pv.disabled=pg<=0;nx.disabled=pg>=n-1;more.hidden=!(m==='more'&&v.length>per());more.textContent=showAll?'Show Fewer Reviews':'See More Reviews'}
