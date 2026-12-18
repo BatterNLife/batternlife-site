@@ -2411,10 +2411,11 @@ html[data-sc7="split"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.ite
 html[data-sc7="tall"] main[data-page="favorites"] .shelf.shelf.shelf.shelf{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:12px!important}
 html[data-sc7="tall"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item img.thumb{aspect-ratio:3/5!important}
 html[data-sc7="tall"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item b{font-size:.78rem!important;padding:10px 6px!important;text-wrap:balance}
-html[data-sc7="circle"] main[data-page="favorites"] .shelf.shelf.shelf.shelf{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:18px!important;max-width:1080px;margin-inline:auto}
+html[data-sc7="circle"] main[data-page="favorites"] .shelf.shelf.shelf.shelf{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:20px!important;max-width:1240px;margin-inline:auto}
+@media (min-width:1000px){html[data-sc7="circle"] main[data-page="favorites"] .shelf.shelf.shelf.shelf{position:relative;left:50%;transform:translateX(-50%);width:min(1240px,calc(100vw - 80px))!important;max-width:none!important;margin-inline:0!important}}
 html[data-sc7="circle"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item{background:transparent!important;box-shadow:none!important;border:0!important;overflow:visible!important}
 html[data-sc7="circle"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item img.thumb{aspect-ratio:1!important;border-radius:50%;border:3px solid #FBF6EE;box-shadow:0 8px 18px rgba(43,35,30,.16),0 0 0 1.5px var(--gold)}
-html[data-sc7="circle"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item b{background:transparent!important;font-size:.8rem!important;padding:12px 4px 0!important;text-wrap:balance}
+html[data-sc7="circle"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item b{background:transparent!important;font-size:.86rem!important;padding:12px 4px 0!important;text-wrap:balance}
 }</style>
 <style id="llfull-css">
 html[data-llx="grid"] .favrev .rcard p,html[data-llx="grid"] .favrev .rgrid[data-n] .rcard p{display:block!important;-webkit-line-clamp:unset!important;-webkit-box-orient:initial!important;overflow:visible!important;max-height:none!important;text-overflow:clip!important}
