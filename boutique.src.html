@@ -2377,10 +2377,30 @@ html[data-llx="grid"][data-l7="mini"] .favrev .rgrid[data-n="7"]>.rcard .rc-catl
 html[data-llx="grid"][data-l7="mini"] .favrev .rgrid[data-n="7"]>.rcard .pc-shop{font-size:.5rem!important;padding:5px 8px!important}
 html[data-llx="grid"][data-l7="mini"] .favrev .rgrid[data-n="7"] .rcard.isnew::before{font-size:.5rem;padding:4px 6px;top:6px;left:6px}
 }
-.l7sw{position:fixed;left:14px;bottom:14px;z-index:61;display:none;flex-wrap:wrap;align-items:center;gap:3px;background:#2B231E;color:#fff;padding:6px;font-family:var(--sans);font-size:.72rem;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.l7sw{position:fixed;left:14px;bottom:14px;z-index:61;display:none;flex-direction:column;align-items:flex-start;gap:3px;background:#2B231E;color:#fff;padding:6px;font-family:var(--sans);font-size:.72rem;box-shadow:0 8px 22px rgba(0,0,0,.25)}
 .l7sw span{padding:0 8px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}.l7sw button{font:inherit;border:0;background:transparent;color:#fff;padding:5px 9px;cursor:pointer}.l7sw button[aria-pressed="true"]{background:#D9BF84;color:#2B231E}
-@media (min-width:901px){html.pvm[data-route="favorites"] .l7sw{display:flex}}
+@media (min-width:901px){html.pvm[data-route="favorites"] .l7sw{display:flex}}.l7sw>div{display:flex;align-items:center;gap:3px}.l7sw span{min-width:100px}
 </style>
+<style id="sc7-css">@media (min-width:761px){
+html[data-sc7] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item{grid-row:auto!important;grid-column:auto!important}
+html[data-sc7] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item img.thumb{min-height:0!important;flex:none!important;height:auto!important;width:100%;object-fit:cover}
+html[data-sc7="wide"] main[data-page="favorites"] .shelf.shelf.shelf.shelf{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html[data-sc7="wide"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item:nth-child(1){grid-column:1 / -1!important}
+html[data-sc7="wide"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item:nth-child(1) img.thumb{aspect-ratio:3/1!important}
+html[data-sc7="wide"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item:nth-child(n+2) img.thumb{aspect-ratio:4/3!important}
+html[data-sc7="split"] main[data-page="favorites"] .shelf.shelf.shelf.shelf{grid-template-columns:repeat(12,minmax(0,1fr))!important}
+html[data-sc7="split"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item:nth-child(-n+3){grid-column:span 4!important}
+html[data-sc7="split"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item:nth-child(n+4){grid-column:span 3!important}
+html[data-sc7="split"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item:nth-child(-n+3) img.thumb{aspect-ratio:4/3!important}
+html[data-sc7="split"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item:nth-child(n+4) img.thumb{aspect-ratio:1!important}
+html[data-sc7="tall"] main[data-page="favorites"] .shelf.shelf.shelf.shelf{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:12px!important}
+html[data-sc7="tall"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item img.thumb{aspect-ratio:3/5!important}
+html[data-sc7="tall"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item b{font-size:.78rem!important;padding:10px 6px!important;text-wrap:balance}
+html[data-sc7="circle"] main[data-page="favorites"] .shelf.shelf.shelf.shelf{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:18px!important;max-width:1080px;margin-inline:auto}
+html[data-sc7="circle"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item{background:transparent!important;box-shadow:none!important;border:0!important;overflow:visible!important}
+html[data-sc7="circle"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item img.thumb{aspect-ratio:1!important;border-radius:50%;border:3px solid #FBF6EE;box-shadow:0 8px 18px rgba(43,35,30,.16),0 0 0 1.5px var(--gold)}
+html[data-sc7="circle"] main[data-page="favorites"] .shelf.shelf.shelf.shelf>.item b{background:transparent!important;font-size:.8rem!important;padding:12px 4px 0!important;text-wrap:balance}
+}</style>
 </head>
 <body>
 
@@ -3481,7 +3501,7 @@ g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',functi
 
 <script id="llcount-js">(function(){var g=document.querySelector('.favrev .rgrid');if(!g)return;function c(){var v=[].slice.call(g.querySelectorAll('.rcard')).filter(function(x){return !x.hidden});g.dataset.n=v.length;if(v.length%2)g.dataset.odd='';else delete g.dataset.odd;g.querySelectorAll('.llfirst').forEach(function(x){x.classList.remove('llfirst')});if(v[0])v[0].classList.add('llfirst')}new MutationObserver(c).observe(g,{subtree:true,attributes:true,attributeFilter:['hidden'],childList:true});c()})();</script>
 <script id="llall-js">(function(){var b=document.querySelector('.favrev .llall');if(!b)return;b.addEventListener('click',function(){window.__llAll=!window.__llAll;b.textContent=window.__llAll?'Show Fewer':'See All My Favorites';b.setAttribute('aria-expanded',window.__llAll);window.dispatchEvent(new Event('resize'));if(!window.__llAll){var sec=document.querySelector('.favrev');var hb=document.querySelector('header.bar');window.scrollTo({top:sec.getBoundingClientRect().top+scrollY-(hb?hb.offsetHeight:0),behavior:'smooth'})}})})();</script>
-<div class="l7sw" role="group" aria-label="Loved Lately layout"><span>Loved Lately</span><button type="button" data-v="" aria-pressed="true">4 + 3 (now)</button><button type="button" data-v="feat" aria-pressed="false">Big newest + 6</button><button type="button" data-v="top" aria-pressed="false">Wide newest on top + 6</button><button type="button" data-v="mini" aria-pressed="false">All 7 in one row</button></div>
-<script>(function(){var w=document.querySelector('.l7sw');if(!w)return;w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var h=document.documentElement;if(b.dataset.v)h.dataset.l7=b.dataset.v;else delete h.dataset.l7;[].forEach.call(w.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})})();</script>
+<div class="l7sw" role="group" aria-label="Loved Lately layout"><div data-k="l7"><span>Loved Lately</span><button type="button" data-v="feat" aria-pressed="true">Big newest + 6</button><button type="button" data-v="top" aria-pressed="false">Wide newest on top + 6</button></div><div data-k="sc7"><span>Categories</span><button type="button" data-v="" aria-pressed="true">Tall Baking + 6 (now)</button><button type="button" data-v="wide" aria-pressed="false">Wide Baking on top + 6</button><button type="button" data-v="split" aria-pressed="false">3 big + 4 small</button><button type="button" data-v="tall" aria-pressed="false">7 tall in a row</button><button type="button" data-v="circle" aria-pressed="false">7 circles</button></div></div>
+<script>(function(){var w=document.querySelector('.l7sw');if(!w)return;var h=document.documentElement;if(h.classList.contains('pvm'))h.dataset.l7='feat';w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var g=b.parentNode,k=g.dataset.k;if(b.dataset.v)h.dataset[k]=b.dataset.v;else delete h.dataset[k];[].forEach.call(g.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})})();</script>
 </body>
 </html>
