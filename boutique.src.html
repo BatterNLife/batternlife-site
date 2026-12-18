@@ -2306,6 +2306,23 @@ html.pvm body main[data-page="story"] h2.story-title.story-title,html.pvm body m
 </style>
 <style id="comm-css">html.pvm section.contactp .community h3,html.pvm section.contactp .community h3 small{font-size:clamp(1.4rem,2.1vw,1.85rem)!important;font-weight:500!important;letter-spacing:.05em!important;line-height:1.12}html.pvm section.contactp .community h3 small{color:#D9BF84!important}@media (max-width:820px){html.pvm section.contactp .community h3 small{display:block!important;margin:0!important}}</style>
 <style id="shelfb-css">.shelf .item b{text-wrap:balance}</style>
+<style id="shelf67-css">
+@media (min-width:761px){
+main[data-page="favorites"] .shelf:has(>.item:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:none!important}
+main[data-page="favorites"] .shelf:has(>.item:nth-child(6))>.item{grid-row:auto!important;grid-column:auto!important}
+main[data-page="favorites"] .shelf:has(>.item:nth-child(6))>.item img.thumb{aspect-ratio:4/3!important;min-height:0!important;flex:none!important;width:100%;object-fit:cover}
+main[data-page="favorites"] .shelf:has(>.item:nth-child(7)){grid-template-columns:1.4fr 1fr 1fr 1fr!important}
+main[data-page="favorites"] .shelf:has(>.item:nth-child(7))>.item:nth-child(1){grid-row:1 / span 2!important}
+main[data-page="favorites"] .shelf:has(>.item:nth-child(7))>.item:nth-child(1) img.thumb{aspect-ratio:auto!important;flex:1!important;height:100%!important}
+main[data-page="favorites"] .shelf:has(>.item:nth-child(7))>.item:nth-child(n+2) img.thumb{aspect-ratio:1!important}
+}
+@media (max-width:760px){
+main[data-page="favorites"] .shelf:has(>.item:nth-child(6))>.item{grid-row:auto!important;grid-column:auto!important}
+main[data-page="favorites"] .shelf:has(>.item:nth-child(6))>.item img.thumb{aspect-ratio:1!important;min-height:0!important}
+main[data-page="favorites"] .shelf:has(>.item:nth-child(7))>.item:nth-child(1){grid-column:1 / -1!important}
+main[data-page="favorites"] .shelf:has(>.item:nth-child(7))>.item:nth-child(1) img.thumb{aspect-ratio:4/3!important}
+}
+</style>
 </head>
 <body>
 
@@ -2703,6 +2720,7 @@ html.pvm body main[data-page="story"] h2.story-title.story-title,html.pvm body m
       <a class="item" href="https://www.amazon.com/shop/batternlife/list/2LW1DBUF70SBA?ref_=aipsflist&amp;tag=melindajimene-20&amp;originMarketplaceId=ATVPDKIKX0DER" target="_blank" rel="noopener sponsored"><img class="thumb" src="@@fav_home@@" alt="Warm, neutral entryway with a wood console and woven baskets"><b>Home &amp; Kitchen</b></a>
       <a class="item" href="https://amzn.to/4jvy5qw" target="_blank" rel="noopener sponsored"><img class="thumb" src="@@fav_skin@@" alt="Skincare bottles, jars and a scrunchie on a wooden tray by a mirror"><b>Skincare &amp; Self Care</b></a>
       <a class="item" href="https://www.amazon.com/shop/batternlife/list/2C53JZ4WZWS5R?ref_=aip_sf_list_spv_ons_mixed_d&amp;tag=melindajimene-20&amp;originMarketplaceId=ATVPDKIKX0DER" target="_blank" rel="noopener sponsored"><img class="thumb" src="@@fav_school@@" alt="Homeschool desk with pencils, markers, spiral notebooks, a pink pen, sticky notes, books and a globe"><b>Homeschool Finds</b></a>
+      <a class="item" href="https://www.amazon.com/shop/batternlife/list/3KRNHYK750LT9?ref_=aip_sf_list_spv_ons_mixed_d&amp;tag=melindajimene-20&amp;originMarketplaceId=ATVPDKIKX0DER" target="_blank" rel="noopener sponsored"><img class="thumb" src="@@fav_teens@@" alt="Hoodie, sneakers, headphones, game controllers, notebooks and collectible figures on a wood table"><b>Kids &amp; Teens</b></a>
     </div>
     <div class="center-cta"><a class="btn solid" href="https://a.co/d/0biQYnAP" target="_blank" rel="noopener sponsored">Visit My Amazon Shop <span aria-hidden="true">→</span></a></div>
   </div></section>
