@@ -2426,7 +2426,7 @@ html[data-shop="icon"] .favrev .rcard .pc-shop>span{font-size:.85rem;line-height
 html[data-shop="icon"] .favrev .rcard .rc-body{padding-bottom:44px!important}
 html[data-shop="none"] .favrev .rcard .pc-shop{display:none!important}
 </style>
-<script id="favlock-js">(function(h){h.dataset.l7="feat";h.dataset.sc7="circle";h.dataset.shop="link"})(document.documentElement)</script>
+<script id="favlock-js">(function(h){h.dataset.l7="feat";h.dataset.sc7="circle";h.dataset.shop="link";h.dataset.ph="43";h.dataset.gw="w1";h.dataset.cats="tr";h.dataset.cpos="above"})(document.documentElement)</script>
 <style id="favtidy-css">
 html[data-shop="link"] .favrev .rcard .pc-shop{margin-top:6px!important}
 .favrev .rcard .rc-body{justify-content:flex-start!important}
@@ -2443,6 +2443,16 @@ html[data-cats="tr"] .favrev .rcard:not(.llfirst) .rc-img .rc-catl{font-size:.5r
 
 @media (min-width:901px){html[data-gw="w1"] .favrev>.wrap{max-width:1240px!important}html[data-gw="w1"][data-llx] .favrev .rv-wrap .rgrid[data-n]{max-width:1160px!important}}@media (min-width:901px){html[data-gw="w2"] .favrev>.wrap{max-width:1340px!important}html[data-gw="w2"][data-llx] .favrev .rv-wrap .rgrid[data-n]{max-width:1260px!important}}@media (min-width:901px){html[data-gw="w3"] .favrev>.wrap{max-width:1440px!important}html[data-gw="w3"][data-llx] .favrev .rv-wrap .rgrid[data-n]{max-width:1360px!important}}html[data-ph="s1"] .favrev .rgrid .rcard:not(.llfirst) .rc-img{aspect-ratio:2/1!important}html[data-ph="s2"] .favrev .rgrid .rcard:not(.llfirst) .rc-img{aspect-ratio:5/2!important}
 .favrev .rcard.isnew::before{display:none!important}
+.favshop a{font-family:var(--sans);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#85524D;border-bottom:1px solid rgba(133,82,77,.5);padding-bottom:2px;text-decoration:none}.favshop a:hover{color:#6E3F37;border-color:#6E3F37}.favp .center-cta.favshop{margin-top:22px}
+html[data-cats="tr"] .favrev .rc-img .rc-catl{font-size:.46rem!important;letter-spacing:.12em!important;padding:3px 7px!important;top:8px!important;right:8px!important}
+html[data-cats="tr"] .favrev .rcard.llfirst .rc-img .rc-catl{font-size:.52rem!important;padding:4px 8px!important}
+html[data-lcs="round"] .favrev .rcard{border-radius:16px!important;overflow:hidden}
+html[data-lcs="arch"] .favrev .rcard .rc-img{margin:10px 10px 0;border-radius:400px 400px 6px 6px!important;overflow:hidden}
+html[data-lcs="frame"] .favrev .rcard{padding:9px 9px 0!important;background:#FFFDF9!important;box-shadow:0 6px 16px rgba(43,35,30,.13)!important}
+html[data-lcs="frame"] .favrev .rcard .rc-img{outline:1px solid rgba(217,191,132,.5)}
+html[data-lcs="blush"] .favrev .rcard{background:#F7ECE7!important}html[data-lcs="blush"] .favrev .rcard .rc-body{background:transparent!important}
+html[data-lcs="line"] .favrev .rcard{box-shadow:none!important;border:1.5px solid #D9BF84;background:#FFFDF9!important}
+html[data-lcs="arch"][data-cats="tr"] .favrev .rc-img .rc-catl{top:auto!important;bottom:8px!important;right:50%!important;transform:translateX(50%)}
 </style>
 </head>
 <body>
@@ -2844,7 +2854,7 @@ html[data-cats="tr"] .favrev .rcard:not(.llfirst) .rc-img .rc-catl{font-size:.5r
       <a class="item" href="https://www.amazon.com/shop/batternlife/list/3KRNHYK750LT9?ref_=aip_sf_list_spv_ons_mixed_d&amp;tag=melindajimene-20&amp;originMarketplaceId=ATVPDKIKX0DER" target="_blank" rel="noopener sponsored"><img loading="lazy" decoding="async" width="900" height="600" class="thumb" src="/img/fav_teens2.webp" alt="Hoodie, sneakers, headphones, game controllers, notebooks and fidget toys on a marble counter"><b>Kids &amp; Teens</b></a>
       <a class="item" href="https://amzn.to/4jvy5qw" target="_blank" rel="noopener sponsored"><img loading="lazy" decoding="async" width="900" height="600" class="thumb" src="/img/fav_skin.webp" alt="Skincare bottles, jars and a scrunchie on a wooden tray by a mirror"><b>Skincare &amp; Self Care</b></a>
     </div>
-    <div class="center-cta"><a class="btn solid" href="https://a.co/d/0biQYnAP" target="_blank" rel="noopener sponsored">Visit My Amazon Shop <span aria-hidden="true">→</span></a></div>
+    <div class="center-cta favshop"><a href="https://a.co/d/0biQYnAP" target="_blank" rel="noopener sponsored">Or browse my full Amazon shop <span aria-hidden="true">→</span></a></div>
   </div></section>
 </main>
 
@@ -3550,11 +3560,11 @@ g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',functi
 
 <script id="llcount-js">(function(){var g=document.querySelector('.favrev .rgrid');if(!g)return;function c(){var v=[].slice.call(g.querySelectorAll('.rcard')).filter(function(x){return !x.hidden});g.dataset.n=v.length;if(v.length%2)g.dataset.odd='';else delete g.dataset.odd;g.querySelectorAll('.llfirst').forEach(function(x){x.classList.remove('llfirst')});if(v[0])v[0].classList.add('llfirst')}new MutationObserver(c).observe(g,{subtree:true,attributes:true,attributeFilter:['hidden'],childList:true});c()})();</script>
 <script id="llall-js">(function(){var b=document.querySelector('.favrev .llall');if(!b)return;b.addEventListener('click',function(){window.__llAll=!window.__llAll;b.textContent=window.__llAll?'Show Fewer':'See All My Favorites';b.setAttribute('aria-expanded',window.__llAll);window.dispatchEvent(new Event('resize'));if(!window.__llAll){var sec=document.querySelector('.favrev');var hb=document.querySelector('header.bar');window.scrollTo({top:sec.getBoundingClientRect().top+scrollY-(hb?hb.offsetHeight:0),behavior:'smooth'})}})})();</script>
-<div class="l7sw" role="group" aria-label="Favorites options"><div data-k="cats"><span>Category label</span><button type="button" data-v="under" aria-pressed="false">Under the name (now)</button><button type="button" data-v="above" aria-pressed="false">Above the name</button><button type="button" data-v="tr" aria-pressed="true">On photo, top right</button><button type="button" data-v="bl" aria-pressed="false">On photo, bottom left</button><button type="button" data-v="strip" aria-pressed="false">Strip across photo</button></div><div data-k="ph"><span>Photo size</span><button type="button" data-v="s2" aria-pressed="false">Shortest</button><button type="button" data-v="s1" aria-pressed="false">Shorter</button><button type="button" data-v="" aria-pressed="true">Now</button><button type="button" data-v="43" aria-pressed="false">Taller</button><button type="button" data-v="sq" aria-pressed="false">Square</button><button type="button" data-v="45" aria-pressed="false">Tallest</button></div><div data-k="gw"><span>Grid width</span><button type="button" data-v="" aria-pressed="true">Now</button><button type="button" data-v="w1" aria-pressed="false">Wider</button><button type="button" data-v="w2" aria-pressed="false">Wider +</button><button type="button" data-v="w3" aria-pressed="false">Widest</button></div><div data-k="cpos"><span>Categories</span><button type="button" data-v="above" aria-pressed="true">Above Loved Lately</button><button type="button" data-v="below" aria-pressed="false">Below Loved Lately (now)</button></div></div>
+<div class="l7sw" role="group" aria-label="Loved Lately options"><div data-k="l7"><span>Layout</span><button type="button" data-v="feat" aria-pressed="true">Big newest + 6 (now)</button><button type="button" data-v="top" aria-pressed="false">Wide newest on top + 6</button></div><div data-k="lcs"><span>Card style</span><button type="button" data-v="" aria-pressed="true">Square (now)</button><button type="button" data-v="round" aria-pressed="false">Rounded</button><button type="button" data-v="arch" aria-pressed="false">Arch photos</button><button type="button" data-v="frame" aria-pressed="false">Framed</button><button type="button" data-v="blush" aria-pressed="false">Blush cards</button><button type="button" data-v="line" aria-pressed="false">Gold outline</button></div></div>
 <script>(function(){var w=document.querySelector('.l7sw');if(!w)return;var h=document.documentElement;
 function mv(){var fr=document.querySelector('.favrev'),fp=document.querySelector('.faves.favp');if(!fr||!fp)return;if(h.dataset.cpos==='above')fr.parentNode.insertBefore(fp,fr);else if(fp.nextElementSibling!==fr.nextElementSibling)fr.parentNode.insertBefore(fp,fr.nextElementSibling);
 var into=/^(tr|bl|strip)$/.test(h.dataset.cats||'');document.querySelectorAll('.favrev .rcard').forEach(function(c){var k=c.querySelector('.rc-catl'),im=c.querySelector('.rc-img'),h3=c.querySelector('.rc-body h3');if(!k)return;if(into&&k.parentNode!==im)im.appendChild(k);if(!into&&k.parentNode===im)h3.parentNode.insertBefore(k,h3.nextSibling)})}
-if(h.classList.contains('pvm')){h.dataset.cats=h.dataset.cats||'tr';h.dataset.cpos='above';setTimeout(mv,120)}
+setTimeout(mv,120);
 w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var g=b.parentNode,k=g.dataset.k;if(b.dataset.v)h.dataset[k]=b.dataset.v;else delete h.dataset[k];[].forEach.call(g.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});mv()})})();</script>
 </body>
 </html>
