@@ -13,6 +13,7 @@ for path,html in pages.items():
     p=R+path; os.makedirs(p,exist_ok=True); open(p+'index.html','w').write(html)
 open(R+'/robots.txt','w').write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n"%SITE)
 open(R+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>%s%s</loc></url>\n'%(SITE,v[0]) for v in PAGES.values())+'</urlset>\n')
+if os.path.exists('mediakit/batternlife-media-kit.pdf'): shutil.copy('mediakit/batternlife-media-kit.pdf',R+'/batternlife-media-kit.pdf')
 if '--nopush' in sys.argv: sys.exit()
 msg=sys.argv[1]+"\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01CXUxTZZBRhio4oJKXsYzKV"
 run=lambda *a:subprocess.run(a,cwd=R,capture_output=True,text=True)
