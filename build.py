@@ -12,9 +12,10 @@ def make_webp(k,w=None,suffix=''):
     if w and im.width>w: im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
     if k=='logo_doodle2': im.save(dst,'WEBP',lossless=True,method=6)
     elif alpha: im.save(dst,'WEBP',quality=90,method=6)
+    elif k.startswith('kitchen'): im.save(dst,'WEBP',quality=86,method=6)
     else: im.save(dst,'WEBP',quality=74,method=6)
     return dst
-MAXW={'kitchen2':1400}
+MAXW={'kitchen2':1400,'kitchen4':1400}
 def build(mode):
     s=open('boutique.src.html').read()
     keys=sorted(set(re.findall(r'@@(\w+)@@',s)))
