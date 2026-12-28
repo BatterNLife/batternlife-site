@@ -3079,6 +3079,17 @@ f.appendChild(a);f.appendChild(l);f.appendChild(b)}r()})();</script>
 </script>
 <script>
 window.bnlSend=function(form,to,subject,fields,mailBody,okMsg){
+  var files=form.__bnlFiles||[];
+  if(to!=='batternlife@gmail.com'||files.length||!window.fetch)return window.bnlSendFS(form,to,subject,fields,mailBody,okMsg);
+  var btn=form.querySelector('button[type=submit]'),done=form.querySelector('.cform-done'),label=btn.innerHTML;
+  btn.disabled=true;btn.innerHTML='Sending…';done.hidden=true;
+  var ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(function(){ac.abort()},12000):0,opt={method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({subject:subject,fields:fields,_honey:(form.querySelector('input[name=_honey]')||{}).value||''})};if(ac)opt.signal=ac.signal;
+  fetch('/api/form',opt).then(function(r){clearTimeout(tm);return r.json().then(function(j){return r.ok&&j&&j.ok})}).catch(function(){clearTimeout(tm);return false}).then(function(ok){
+    if(!ok){btn.disabled=false;btn.innerHTML=label;return window.bnlSendFS(form,to,subject,fields,mailBody,okMsg)}
+    done.innerHTML=okMsg;done.hidden=false;form.reset();form.querySelectorAll('select').forEach(function(sl){sl.selectedIndex=0});if(form.__bnlClear)form.__bnlClear();
+    btn.disabled=false;btn.innerHTML=label;done.scrollIntoView({behavior:'smooth',block:'center'})});
+};
+window.bnlSendFS=function(form,to,subject,fields,mailBody,okMsg){
   var btn=form.querySelector('button[type=submit]'),done=form.querySelector('.cform-done'),label=btn.innerHTML;
   btn.disabled=true;btn.innerHTML='Sending…';done.hidden=true;
   var data={_subject:subject,_template:'table',_captcha:'false'};for(var k in fields)data[k]=fields[k];
