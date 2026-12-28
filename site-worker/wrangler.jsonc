@@ -1,7 +1,8 @@
 {
-  // Cloudflare Worker "batternlife": static site + /api/reels (latest Instagram videos)
+  // Cloudflare Worker "batternlife": static site + /api/reels (latest Instagram videos) + /api/form (site forms by email)
   "name": "batternlife",
   "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
-  "assets": { "directory": ".", "binding": "ASSETS" }
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  "send_email": [{ "name": "MAIL", "destination_address": "batternlife@gmail.com" }]
 }

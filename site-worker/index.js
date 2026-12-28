@@ -1,10 +1,15 @@
 // Cloudflare Worker for batternlife.com
-// Serves the static site, plus GET /api/reels
-// Returns Melinda's 4 newest Instagram videos for the Bake Life "Latest Videos" section.
-// Needs one secret in the Worker settings: IG_TOKEN (Instagram system-user token, never expires).
+// Serves the static site, plus:
+//   GET  /api/reels  Melinda's 4 newest Instagram videos for the Bake Life "Latest Videos" section.
+//                    Needs one secret in the Worker settings: IG_TOKEN (Instagram system-user token, never expires).
+//   POST /api/form   Leave a Note and Let's Collab forms. Emails batternlife@gmail.com through
+//                    Cloudflare Email Routing (send_email binding MAIL in wrangler.jsonc).
+import { EmailMessage } from 'cloudflare:email';
 const IG_ID = '17841408703301552';   // @batternlife
 const API = 'v27.0';
 const TTL = 3 * 3600;                // re-check Instagram at most every 3 hours
+const MAIL_TO = 'batternlife@gmail.com';
+const MAIL_FROM = 'forms@batternlife.com';
 
 async function reels(request, env, ctx) {
   const headers = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=' + TTL };
@@ -32,10 +37,72 @@ async function reels(request, env, ctx) {
   }
 }
 
+const clean = (v, n) => String(v == null ? '' : v).replace(/\r/g, '').slice(0, n);
+const oneLine = (v, n) => clean(v, n).replace(/\n/g, ' ').trim();
+const b64 = s => { const b = new TextEncoder().encode(s); let t = ''; for (let i = 0; i < b.length; i++) t += String.fromCharCode(b[i]); return btoa(t); };
+const wrap = s => s.replace(/.{1,76}/g, '$&\r\n');
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+async function form(request, env) {
+  const json = (o, status) => new Response(JSON.stringify(o), { status: status || 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+  const origin = request.headers.get('origin') || '';
+  if (origin && !/^https:\/\/(www\.)?batternlife\.com$/.test(origin)) return json({ ok: false, error: 'origin' }, 403);
+  if (!env.MAIL) return json({ ok: false, error: 'not_configured' }, 503);
+  let d;
+  try { d = await request.json(); } catch (e) { return json({ ok: false, error: 'bad_request' }, 400); }
+  if (d._honey) return json({ ok: true });                      // bots fill the hidden field
+  const fields = d.fields && typeof d.fields === 'object' ? d.fields : {};
+  const keys = Object.keys(fields).slice(0, 12);
+  if (!keys.length) return json({ ok: false, error: 'empty' }, 400);
+  const subject = oneLine(d.subject, 150) || 'New message from batternlife.com';
+  const replyTo = oneLine(fields.Email, 120);
+  const okReply = /^[^\s@<>",]+@[^\s@<>",]+\.[^\s@<>",]+$/.test(replyTo);
+  const rows = keys.map(k => [oneLine(k, 40), clean(fields[k], 5000).trim() || '-']);
+  const text = rows.map(([k, v]) => k + ': ' + v).join('\n\n') + '\n\nSent from batternlife.com';
+  const html = '<table cellpadding="8" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">' +
+    rows.map(([k, v]) => '<tr><td style="border:1px solid #ddd;background:#FBF6EE;font-weight:bold;vertical-align:top">' + esc(k) + '</td><td style="border:1px solid #ddd;white-space:pre-wrap">' + esc(v) + '</td></tr>').join('') +
+    '</table><p style="font-family:Arial,sans-serif;font-size:12px;color:#888">Sent from batternlife.com</p>';
+  const id = '<' + crypto.randomUUID() + '@batternlife.com>';
+  const bnd = 'bnl' + crypto.randomUUID().replace(/-/g, '');
+  const raw = [
+    'From: "Batter N\' Life Website" <' + MAIL_FROM + '>',
+    'To: ' + MAIL_TO,
+    okReply ? 'Reply-To: ' + replyTo : null,
+    'Subject: =?UTF-8?B?' + b64(subject) + '?=',
+    'Message-ID: ' + id,
+    'Date: ' + new Date().toUTCString(),
+    'MIME-Version: 1.0',
+    'Content-Type: multipart/alternative; boundary="' + bnd + '"',
+    '',
+    '--' + bnd,
+    'Content-Type: text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding: base64',
+    '',
+    wrap(b64(text)),
+    '--' + bnd,
+    'Content-Type: text/html; charset=UTF-8',
+    'Content-Transfer-Encoding: base64',
+    '',
+    wrap(b64(html)),
+    '--' + bnd + '--',
+    ''
+  ].filter(l => l !== null).join('\r\n');
+  try {
+    await env.MAIL.send(new EmailMessage(MAIL_FROM, MAIL_TO, raw));
+    return json({ ok: true });
+  } catch (e) {
+    return json({ ok: false, error: 'send_failed' }, 502);
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/reels') return reels(request, env, ctx);
+    if (url.pathname === '/api/form') {
+      if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
+      return form(request, env);
+    }
     // Short post links: /mom/potato or /bake/details show that page; the page opens the post.
     const post = url.pathname.match(/^\/(mom|bake)\/([a-z0-9]+)\/?$/);
     if (post) {
