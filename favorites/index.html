@@ -3078,16 +3078,28 @@ f.appendChild(a);f.appendChild(l);f.appendChild(b)}r()})();</script>
 })();
 </script>
 <script>
+window.bnlToast=function(form){var tst=document.getElementById('bnl-toast');if(!tst){tst=document.createElement('div');tst.id='bnl-toast';tst.setAttribute('role','status');tst.setAttribute('aria-live','polite');tst.innerHTML='<span class="bt-spin" aria-hidden="true"></span><span><strong>Your message is sending.</strong><br>Please keep this page open until it says sent.</span>';document.body.appendChild(tst)}
+  function placeT(){var r=form.getBoundingClientRect(),vh=window.innerHeight,t=Math.max(r.top,0),bt=Math.min(r.bottom,vh);tst.style.left=(r.left+r.width/2)+'px';tst.style.top=((t+bt)/2)+'px';tst.style.maxWidth=Math.min(440,r.width-32)+'px'}
+  placeT();window.addEventListener('scroll',placeT,{passive:true});window.addEventListener('resize',placeT);tst.classList.add('on');
+  return function(){tst.classList.remove('on');window.removeEventListener('scroll',placeT);window.removeEventListener('resize',placeT)}};
 window.bnlSend=function(form,to,subject,fields,mailBody,okMsg){
   var files=form.__bnlFiles||[];
   if(to!=='batternlife@gmail.com'||files.length||!window.fetch)return window.bnlSendFS(form,to,subject,fields,mailBody,okMsg);
+  var mode='instant',pv=document.documentElement.classList.contains('pvm');
   var btn=form.querySelector('button[type=submit]'),done=form.querySelector('.cform-done'),label=btn.innerHTML;
+  var body=JSON.stringify({subject:subject,fields:fields,_honey:(form.querySelector('input[name=_honey]')||{}).value||''});
+  function post(){if(pv)return new Promise(function(res){setTimeout(function(){res(true)},3000)});
+    var ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(function(){ac.abort()},12000):0,opt={method:'POST',keepalive:mode==='instant',headers:{'Content-Type':'application/json',Accept:'application/json'},body:body};if(ac)opt.signal=ac.signal;
+    return fetch('/api/form',opt).then(function(r){clearTimeout(tm);return r.json().then(function(j){return r.ok&&j&&j.ok})}).catch(function(){clearTimeout(tm);return false})}
+  function success(){done.innerHTML=okMsg;done.hidden=false;form.reset();form.querySelectorAll('select').forEach(function(sl){sl.selectedIndex=0});if(form.__bnlClear)form.__bnlClear();btn.disabled=false;btn.innerHTML=label;done.scrollIntoView({behavior:'smooth',block:'center'})}
+  if(mode==='instant'){var snap={};for(var k in fields)snap[k]=fields[k];success();
+    post().then(function(ok){if(ok||pv)return;var d={_subject:subject,_template:'table',_captcha:'false'};for(var k2 in snap)d[k2]=snap[k2];if(snap.Email)d._replyto=snap.Email;
+      fetch('https://formsubmit.co/ajax/b501e8541710c3b57dc9ba938e0fd383',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).catch(function(){})});return}
   btn.disabled=true;btn.innerHTML='Sending…';done.hidden=true;
-  var ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(function(){ac.abort()},12000):0,opt={method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({subject:subject,fields:fields,_honey:(form.querySelector('input[name=_honey]')||{}).value||''})};if(ac)opt.signal=ac.signal;
-  fetch('/api/form',opt).then(function(r){clearTimeout(tm);return r.json().then(function(j){return r.ok&&j&&j.ok})}).catch(function(){clearTimeout(tm);return false}).then(function(ok){
+  var endT=null,tw=0;if(mode==='pop')endT=window.bnlToast(form);else if(mode==='slow')tw=setTimeout(function(){endT=window.bnlToast(form)},2000);
+  post().then(function(ok){clearTimeout(tw);if(endT)endT();
     if(!ok){btn.disabled=false;btn.innerHTML=label;return window.bnlSendFS(form,to,subject,fields,mailBody,okMsg)}
-    done.innerHTML=okMsg;done.hidden=false;form.reset();form.querySelectorAll('select').forEach(function(sl){sl.selectedIndex=0});if(form.__bnlClear)form.__bnlClear();
-    btn.disabled=false;btn.innerHTML=label;done.scrollIntoView({behavior:'smooth',block:'center'})});
+    success()});
 };
 window.bnlSendFS=function(form,to,subject,fields,mailBody,okMsg){
   var btn=form.querySelector('button[type=submit]'),done=form.querySelector('.cform-done'),label=btn.innerHTML;
