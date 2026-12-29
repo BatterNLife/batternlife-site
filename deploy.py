@@ -8,7 +8,7 @@ for k,f in files.items(): shutil.copy(f,os.path.join(d,k+'.webp'))
 shutil.copy('og.jpg',d+'/og.jpg')
 if os.path.isdir('media'):
     shutil.rmtree(R+'/media',ignore_errors=True); shutil.copytree('media',R+'/media')
-for name in ('story','bake','mom','favorites','orders','privacy','contact'): shutil.rmtree(R+'/'+name,ignore_errors=True)
+for name in ('story','bake','mom','favorites','orders','privacy','contact','collab'): shutil.rmtree(R+'/'+name,ignore_errors=True)
 for path,html in pages.items():
     p=R+path; os.makedirs(p,exist_ok=True); open(p+'index.html','w').write(html)
 open(R+'/robots.txt','w').write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n"%SITE)

@@ -4,7 +4,7 @@ This branch holds the master copy used to build batternlife.com. The live site i
 
 - `boutique.src.html`: the whole site in one file. Images are written as `@@name@@` placeholders that point to `img/name.jpg` (or `.png` for logos).
 - `build.py`: `python3 build.py` makes `batter-n-life-boutique.html` (single-file preview with images embedded) and the WebP images.
-- `deploy.py`: `python3 deploy.py "commit message" /path/to/main-checkout` writes every page (/, /story/, /bake/, /mom/, /favorites/, /orders/, /privacy/, /contact/), copies images, updates robots.txt and sitemap.xml, then commits and pushes `main`. Add `--nopush` to only write the files.
+- `deploy.py`: `python3 deploy.py "commit message" /path/to/main-checkout` writes every page (/, /story/, /bake/, /mom/, /favorites/, /orders/, /privacy/, /collab/), copies images, updates robots.txt and sitemap.xml, then commits and pushes `main`. Add `--nopush` to only write the files.
 
 Requires Python 3 with Pillow.
 

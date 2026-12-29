@@ -59,7 +59,7 @@ PAGES={
  'favorites':('/favorites/',"Shop My Favorites | Batter N' Life","The baking tools, kids' gear, home and beauty favorites I actually use and love."),
  'orders':('/orders/',"Cake Menu & Custom Cake Orders | Batter N' Baked | Celina, TX","Order a custom cake from Batter N' Baked. Cake flavors, buttercreams and specialty fillings, from Brown Butter Vanilla to Bizcocho Mojadito. Located in Celina, TX, serving DFW. See the menu and start your order."),
  'privacy':('/privacy/',"Privacy Policy | Batter N' Life","How Batter N' Life collects, uses, and protects the information you share through the website."),
- 'contact':('/contact/',"Contact & Collaborations | Batter N' Life","Reach out about brand collaborations, partnerships, or just to say hi."),
+ 'collab':('/collab/',"Let's Collab | Batter N' Life","Brand collaborations with Melinda of Batter N' Life. Watch sample videos, download my media kit and send me a message."),
 }
 SCHEMA={"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","name":"Batter N' Life","url":SITE+"/","description":DESC_MAIN},
@@ -73,7 +73,7 @@ SCHEMA={"@context":"https://schema.org","@graph":[
 ROUTER_OLD_START="(function(){\n  var pages=document.querySelectorAll('main[data-page]'),tabs=document.querySelectorAll('header.bar nav a');"
 PATH_ROUTER=r'''(function(){
   var pages=document.querySelectorAll('main[data-page]'),tabs=document.querySelectorAll('header.bar nav a');
-  function cur(){var p=location.pathname.replace(/^\/+|\/+$/g,'').split('/')[0];return p||'home'}
+  function cur(){var p=location.pathname.replace(/^\/+|\/+$/g,'').split('/')[0];if(p==='contact')p='collab';return p||'home'}
   window.bnlRoute=cur;
   window.bnlGo=function(href){if(href!==location.pathname)history.pushState(null,'',href);route();dispatchEvent(new Event('bnl:route'))};
   var META=__META__;
@@ -84,7 +84,7 @@ PATH_ROUTER=r'''(function(){
     var m=META[name];if(m){document.title=m[0];var d=document.querySelector('meta[name=description]');if(d)d.content=m[1];var c=document.querySelector('link[rel=canonical]');if(c)c.href=m[2]}
     window.scrollTo(0,0);
   }
-  if(location.hash.indexOf('#/')===0){var o=location.hash.slice(2);history.replaceState(null,'',o?'/'+o+'/':'/')}
+  if(location.hash.indexOf('#/')===0){var o=location.hash.slice(2).replace(/^contact\b/,'collab');history.replaceState(null,'',o?'/'+o+'/':'/')}
   document.addEventListener('click',function(e){var a=e.target.closest('a[href^="/"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;e.preventDefault();window.bnlGo(a.getAttribute('href'))});
   addEventListener('popstate',function(){route();dispatchEvent(new Event('bnl:route'))});route();
 })();
@@ -115,7 +115,7 @@ def build_site():
     html=html.replace("document.querySelectorAll('a.logo,a[href=\"#/\"]')","document.querySelectorAll('a.logo,a[href=\"/\"]')")
     html=re.sub(r"\{var h=location\.hash;if\(h===''\|\|h==='#'\|\|h==='#/'\|\|h==='#/home'\)\{e\.preventDefault\(\);window\.scrollTo\(\{top:0,behavior:'smooth'\}\)\}else\{e\.preventDefault\(\);location\.hash='#/'\}\}",
         "{e.preventDefault();if(window.bnlRoute()==='home')window.scrollTo({top:0,behavior:'smooth'});else window.bnlGo('/')}",html)
-    html=html.replace("addEventListener('hashchange',function(){if(location.hash.indexOf('#/contact')===0){","addEventListener('bnl:route',function(){if(window.bnlRoute()==='contact'){")
+    html=html.replace("addEventListener('hashchange',function(){if(location.hash.indexOf('#/collab')===0){","addEventListener('bnl:route',function(){if(window.bnlRoute()==='collab'){")
     _chk=html.replace("location.hash.indexOf('#/')===0){var o=location.hash","")
     if '/* shareable post links' in _chk:  # post links use #slug on purpose (not routing)
         _a=_chk.index('/* shareable post links'); _chk=_chk[:_a]+_chk[_chk.index('</script>',_a):]

@@ -103,6 +103,8 @@ export default {
       if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
       return form(request, env);
     }
+    // Old address of the Let's Collab page. Links already sent to brands must keep working.
+    if (/^\/contact(\/|\/index\.html)?$/.test(url.pathname)) return Response.redirect(url.origin + '/collab/' + url.search, 301);
     // Short post links: /mom/potato or /bake/details show that page; the page opens the post.
     const post = url.pathname.match(/^\/(mom|bake)\/([a-z0-9]+)\/?$/);
     if (post) {
