@@ -519,7 +519,7 @@ main[data-page="mom"] > section.momp{--wavec:var(--bg);background-color:var(--bg
 main[data-page="favorites"] > section.favp{--wavec:var(--bg);background-color:var(--bg)}
 main[data-page="orders"] > section.menup{--wavec:var(--blush);background-color:var(--blush)}
 main[data-page="privacy"] > section.legalp{--wavec:var(--bg);background-color:var(--bg)}
-main[data-page="contact"] > section.contactp{--wavec:var(--blush);background-color:var(--blush)}
+main[data-page="collab"] > section.contactp{--wavec:var(--blush);background-color:var(--blush)}
 .mn-type{display:inline-block;align-self:flex-start;margin:0 0 8px;padding:3px 8px;background:rgba(255,255,255,.55);font-family:var(--sans);font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#1f1915}
 /* mom notes: gold heart magnets */
 .mn-pin{display:none}
@@ -1287,14 +1287,14 @@ main[data-page="favorites"] .shelf .item b{color:var(--ink)}
 .cgrid select:focus{outline:2px solid var(--mahogany);outline-offset:1px}
 
 /* Contact page: shorter card so the form shows on first screen */
-main[data-page="contact"] > section.phead{padding-top:clamp(26px,2.5vw,35px)!important;padding-bottom:clamp(32px,3.6vw,51px)!important}
-main[data-page="contact"] > section.phead + section{padding-top:clamp(28px,2.6vw,36px)!important}
-main[data-page="contact"] .collab .cphoto{min-height:300px}
-main[data-page="contact"] .collab .community{padding-block:18px 20px}
-main[data-page="contact"] .collab .community h3{margin-bottom:10px}
-main[data-page="contact"] .collab .cbody .tx{padding-block:16px 20px}
-main[data-page="contact"] .collab .cbody .tx h2{font-size:clamp(2rem,3.2vw,2.6rem);margin-bottom:12px}
-main[data-page="contact"] .cform-inline{margin-top:36px}
+main[data-page="collab"] > section.phead{padding-top:clamp(26px,2.5vw,35px)!important;padding-bottom:clamp(32px,3.6vw,51px)!important}
+main[data-page="collab"] > section.phead + section{padding-top:clamp(28px,2.6vw,36px)!important}
+main[data-page="collab"] .collab .cphoto{min-height:300px}
+main[data-page="collab"] .collab .community{padding-block:18px 20px}
+main[data-page="collab"] .collab .community h3{margin-bottom:10px}
+main[data-page="collab"] .collab .cbody .tx{padding-block:16px 20px}
+main[data-page="collab"] .collab .cbody .tx h2{font-size:clamp(2rem,3.2vw,2.6rem);margin-bottom:12px}
+main[data-page="collab"] .cform-inline{margin-top:36px}
 
 /* Bake Life cake carousel + lightbox */
 .bcar{position:relative}
@@ -2173,9 +2173,9 @@ html section.contactp .community h3{margin:0!important;text-align:left;line-heig
 .phx-intro{display:none}html .phx-intro{display:block;width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 25%;margin:0 auto 14px;border:4px solid #FBF6EE;box-shadow:0 0 0 1.75px var(--gold)}
 .ugc-top figcaption span{display:inline!important;vertical-align:middle}.ugc-play{display:inline-flex!important;vertical-align:middle;margin-left:7px;width:24px;height:24px;flex:none;border-radius:50%;background:#D9BF84;color:#2B231E;display:flex;align-items:center;justify-content:center;transition:background .2s}.ugc-play:hover{background:#BE9B5B}.ugc-play svg{width:13px;height:13px;margin-left:2px}@media (max-width:480px){.ugc-play{width:20px;height:20px;margin-left:4px}.ugc-play svg{width:11px;height:11px}}
 .ugc-head p{margin-left:auto!important;margin-right:auto!important;text-wrap:balance}@media (min-width:821px){.ugc-samples .ugc-head p{max-width:none!important}}
-.ugc-sub{font-size:clamp(1.9rem,3.4vw,2.6rem)!important;letter-spacing:.04em!important;line-height:1.08!important;margin-bottom:16px!important}html main[data-page="contact"] .cform h3{font-size:clamp(1.9rem,3.4vw,2.6rem)!important;letter-spacing:.04em;line-height:1.08}
-html main[data-page="contact"] .ugc-head h2,html main[data-page="contact"] .cform h3{display:inline-block;border:2.5px solid var(--gold);padding:.2em .9em .15em;background:#FBF6EE;font-size:clamp(1.65rem,2.9vw,2.2rem)!important;font-weight:520!important;letter-spacing:.08em!important}
-html main[data-page="contact"] :is(.ugc-head p,.cform .cform-sub){font-weight:500!important;color:var(--ink)!important}
+.ugc-sub{font-size:clamp(1.9rem,3.4vw,2.6rem)!important;letter-spacing:.04em!important;line-height:1.08!important;margin-bottom:16px!important}html main[data-page="collab"] .cform h3{font-size:clamp(1.9rem,3.4vw,2.6rem)!important;letter-spacing:.04em;line-height:1.08}
+html main[data-page="collab"] .ugc-head h2,html main[data-page="collab"] .cform h3{display:inline-block;border:2.5px solid var(--gold);padding:.2em .9em .15em;background:#FBF6EE;font-size:clamp(1.65rem,2.9vw,2.2rem)!important;font-weight:520!important;letter-spacing:.08em!important}
+html main[data-page="collab"] :is(.ugc-head p,.cform .cform-sub){font-weight:500!important;color:var(--ink)!important}
 .cs-lab{color:var(--ink)!important}
 .ugc-samples .ugc-photos{max-width:820px;margin-left:auto;margin-right:auto}
 .ugc-sub{font-family:Jost,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(18px,2.4vw,22px);text-align:center;margin:clamp(28px,4vw,40px) 0 14px;color:var(--ink,#2B231E)}.ugc-sub .pop{color:#996661}
@@ -2192,7 +2192,7 @@ html main[data-page="contact"] :is(.ugc-head p,.cform .cform-sub){font-weight:50
 .ugc-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .ugc-chips span{font-family:var(--sans);font-size:.8rem;font-weight:500;letter-spacing:.06em;padding:7px 14px;border:1px solid var(--gold);background:#FBF6EE;color:var(--ink)}
 .ugc-rates{margin-top:26px;text-align:center}
-.ugc-rates p{margin:0 auto!important;max-width:none!important;text-align:center!important;font-family:var(--text);font-style:italic;color:var(--ink-soft)}html main[data-page="contact"] .ugc-rates p{font-weight:600;color:var(--ink)}
+.ugc-rates p{margin:0 auto!important;max-width:none!important;text-align:center!important;font-family:var(--text);font-style:italic;color:var(--ink-soft)}html main[data-page="collab"] .ugc-rates p{font-weight:600;color:var(--ink)}
 .ugc-rates .duo-cta{margin-top:18px}
 .ugc-last{margin-bottom:clamp(34px,5vw,60px)!important}
 @media (max-width:900px){.ugc-reels{grid-template-columns:repeat(3,minmax(0,1fr))}.ugc-offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -2293,36 +2293,36 @@ html:has(.cslb.open){overflow:hidden}
 </style>
 <style id="mf-css">
 .mf-side{display:none}
-@media (min-width:821px){html main[data-page="contact"] .mf-wrap{display:grid;grid-template-columns:300px 1fr;max-width:1000px;margin:32px auto 0;box-shadow:0 14px 34px rgba(43,35,30,.12)}html main[data-page="contact"] .mf-wrap .cform-inline{margin:0!important;max-width:none;box-shadow:none}}
-html main[data-page="contact"] .mf-side{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;background:#996661;color:#FBF6EE;padding:24px 22px;font-family:var(--sans)}
-html main[data-page="contact"] .mf-side img{width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:4px solid #FBF6EE}
-html main[data-page="contact"] .mf-side b{font-size:1.25rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase}html main[data-page="contact"] .mf-side b i{font-style:normal;color:var(--gold)}
-html main[data-page="contact"] .mf-side p{font-family:var(--text);font-size:.92rem;line-height:1.55;margin:0;color:#F6E7E1}
-html main[data-page="contact"] .mf-side ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:8px;font-size:.9rem}html main[data-page="contact"] .mf-side li span{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
-@media (max-width:820px){html main[data-page="contact"] .mf-wrap{margin-top:32px}html main[data-page="contact"] .mf-wrap .cform-inline{margin-top:0!important}}
-html main[data-page="contact"] .cform-inline{border:1.75px solid var(--gold);padding-top:26px!important;padding-bottom:26px!important}
-html main[data-page="contact"] .cform h3{display:table!important;margin-left:auto!important;margin-right:auto!important}
-html main[data-page="contact"] .cform .cform-sub{display:none!important}html main[data-page="contact"] .cform h3{margin-bottom:18px!important}@media (max-width:620px){html main[data-page="contact"] .cform h3{font-size:1.4rem!important}}
-html main[data-page="contact"] .cgrid{gap:10px 16px}html main[data-page="contact"] .cgrid label{gap:5px}
-html main[data-page="contact"] .cgrid :is(input,textarea,select){border:1px solid var(--gold)!important;background:#FBF6EE!important;padding-top:9px!important;padding-bottom:9px!important}
-html main[data-page="contact"] .cgrid textarea{min-height:96px}
-html main[data-page="contact"] .cform-inline>.btn{margin-top:14px}
+@media (min-width:821px){html main[data-page="collab"] .mf-wrap{display:grid;grid-template-columns:300px 1fr;max-width:1000px;margin:32px auto 0;box-shadow:0 14px 34px rgba(43,35,30,.12)}html main[data-page="collab"] .mf-wrap .cform-inline{margin:0!important;max-width:none;box-shadow:none}}
+html main[data-page="collab"] .mf-side{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;background:#996661;color:#FBF6EE;padding:24px 22px;font-family:var(--sans)}
+html main[data-page="collab"] .mf-side img{width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:4px solid #FBF6EE}
+html main[data-page="collab"] .mf-side b{font-size:1.25rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase}html main[data-page="collab"] .mf-side b i{font-style:normal;color:var(--gold)}
+html main[data-page="collab"] .mf-side p{font-family:var(--text);font-size:.92rem;line-height:1.55;margin:0;color:#F6E7E1}
+html main[data-page="collab"] .mf-side ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:8px;font-size:.9rem}html main[data-page="collab"] .mf-side li span{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+@media (max-width:820px){html main[data-page="collab"] .mf-wrap{margin-top:32px}html main[data-page="collab"] .mf-wrap .cform-inline{margin-top:0!important}}
+html main[data-page="collab"] .cform-inline{border:1.75px solid var(--gold);padding-top:26px!important;padding-bottom:26px!important}
+html main[data-page="collab"] .cform h3{display:table!important;margin-left:auto!important;margin-right:auto!important}
+html main[data-page="collab"] .cform .cform-sub{display:none!important}html main[data-page="collab"] .cform h3{margin-bottom:18px!important}@media (max-width:620px){html main[data-page="collab"] .cform h3{font-size:1.4rem!important}}
+html main[data-page="collab"] .cgrid{gap:10px 16px}html main[data-page="collab"] .cgrid label{gap:5px}
+html main[data-page="collab"] .cgrid :is(input,textarea,select){border:1px solid var(--gold)!important;background:#FBF6EE!important;padding-top:9px!important;padding-bottom:9px!important}
+html main[data-page="collab"] .cgrid textarea{min-height:96px}
+html main[data-page="collab"] .cform-inline>.btn{margin-top:14px}
 </style>
 <style id="mp-css">
-html main[data-page="contact"] .mf-wrap{margin-bottom:80px}
+html main[data-page="collab"] .mf-wrap{margin-bottom:80px}
 html.pvm[data-fs="gold"] footer::after{background:#D9BF84!important}html.pvm[data-fs="blush"] footer::after{background:#E8CFC7!important}html.pvm[data-fs="cream"] footer::after{background:#FBF6EE!important}html.pvm[data-fs="esp"] footer::after{background:#2B231E!important}html.pvm[data-fs="rose"] footer::after{background:#996661!important}
-html main[data-page="contact"] .mf-side{background:#F0DBD3!important;color:#85524D!important}html main[data-page="contact"] .mf-side b i{color:#996661!important}html main[data-page="contact"] .mf-side p{color:#2B231E!important}html main[data-page="contact"] .mf-side li span{color:#85524D!important}html main[data-page="contact"] .mf-side img{border-color:#FBF6EE!important;box-shadow:0 0 0 1.75px var(--gold)}
-html main[data-page="contact"] .cform-inline{background:#E6C8BD!important;background-image:none!important}
-html main[data-page="contact"] .mf-head{text-align:center!important;margin:56px auto 0!important;max-width:none!important;width:100%}html main[data-page="contact"] .mf-head h2{display:table!important;margin:0 auto!important}html main[data-page="contact"] .mf-head+.mf-wrap{margin-top:22px!important}html main[data-page="contact"] .mf-wrap .cform h3{display:none!important}html main[data-page="contact"] .mf-wrap .cform-inline{padding-top:30px!important}
+html main[data-page="collab"] .mf-side{background:#F0DBD3!important;color:#85524D!important}html main[data-page="collab"] .mf-side b i{color:#996661!important}html main[data-page="collab"] .mf-side p{color:#2B231E!important}html main[data-page="collab"] .mf-side li span{color:#85524D!important}html main[data-page="collab"] .mf-side img{border-color:#FBF6EE!important;box-shadow:0 0 0 1.75px var(--gold)}
+html main[data-page="collab"] .cform-inline{background:#E6C8BD!important;background-image:none!important}
+html main[data-page="collab"] .mf-head{text-align:center!important;margin:56px auto 0!important;max-width:none!important;width:100%}html main[data-page="collab"] .mf-head h2{display:table!important;margin:0 auto!important}html main[data-page="collab"] .mf-head+.mf-wrap{margin-top:22px!important}html main[data-page="collab"] .mf-wrap .cform h3{display:none!important}html main[data-page="collab"] .mf-wrap .cform-inline{padding-top:30px!important}
 </style>
-<style id="svm-css">@media (max-width:620px){html main[data-page="contact"] .ugc-offers{gap:10px!important}html main[data-page="contact"] .ugc-rates{margin-top:16px}html main[data-page="contact"] .ugc-rates .duo-cta{margin-top:12px}html main[data-page="contact"] .ugc-servsec .ugc-card{padding-bottom:16px!important}}</style>
+<style id="svm-css">@media (max-width:620px){html main[data-page="collab"] .ugc-offers{gap:10px!important}html main[data-page="collab"] .ugc-rates{margin-top:16px}html main[data-page="collab"] .ugc-rates .duo-cta{margin-top:12px}html main[data-page="collab"] .ugc-servsec .ugc-card{padding-bottom:16px!important}}</style>
 <style id="sl-css">
-html main :is(.sec-head h2,.mfx-main h2,h2.story-title,main[data-page="contact"] .ugc-head h2){display:inline-block!important;font-family:var(--sans)!important;font-size:clamp(1.75rem,3vw,2.3rem)!important;font-weight:500!important;letter-spacing:.05em!important;text-transform:uppercase!important;color:#2B231E!important;background:transparent!important;border:1.85px solid #BE9B5B!important;box-shadow:4.5px 4.5px 0 0 color-mix(in srgb,#BE9B5B 60%,transparent);padding:.2em .9em .15em!important;text-wrap:balance}
-html main :is(.sec-head h2,.mfx-main h2,h2.story-title,main[data-page="contact"] .ugc-head h2) .pop{color:#996661!important}
-html body main[data-page="story"] h2.story-title.story-title,html body main[data-page="story"] .sec-head.sec-head h2{border:0!important;box-shadow:none!important;padding:0!important}@media (max-width:620px){html main :is(.sec-head h2,.mfx-main h2,main[data-page="contact"] .ugc-head h2){max-width:calc(100% - 60px)!important}}
+html main :is(.sec-head h2,.mfx-main h2,h2.story-title,main[data-page="collab"] .ugc-head h2){display:inline-block!important;font-family:var(--sans)!important;font-size:clamp(1.75rem,3vw,2.3rem)!important;font-weight:500!important;letter-spacing:.05em!important;text-transform:uppercase!important;color:#2B231E!important;background:transparent!important;border:1.85px solid #BE9B5B!important;box-shadow:4.5px 4.5px 0 0 color-mix(in srgb,#BE9B5B 60%,transparent);padding:.2em .9em .15em!important;text-wrap:balance}
+html main :is(.sec-head h2,.mfx-main h2,h2.story-title,main[data-page="collab"] .ugc-head h2) .pop{color:#996661!important}
+html body main[data-page="story"] h2.story-title.story-title,html body main[data-page="story"] .sec-head.sec-head h2{border:0!important;box-shadow:none!important;padding:0!important}@media (max-width:620px){html main :is(.sec-head h2,.mfx-main h2,main[data-page="collab"] .ugc-head h2){max-width:calc(100% - 60px)!important}}
 @media (min-width:821px){html main :is(.sec-head,.ugc-head){max-width:1000px!important}html main :is(.sec-head,.ugc-head)>p{max-width:660px;margin-left:auto;margin-right:auto}}
 
-html main[data-page="contact"] :is(.sec-head h2,.ugc-head h2){display:inline-block!important;font-family:var(--sans)!important;font-size:clamp(1.75rem,3vw,2.3rem)!important;font-weight:500!important;letter-spacing:.05em!important;text-transform:uppercase!important;color:#2B231E!important;background:transparent!important;border:1.85px solid #BE9B5B!important;box-shadow:4.5px 4.5px 0 0 color-mix(in srgb,#BE9B5B 60%,transparent);padding:.2em .9em .15em!important;text-wrap:balance}html main[data-page="contact"] :is(.sec-head h2,.ugc-head h2) .pop{color:#996661!important}@media (max-width:620px){html main[data-page="contact"] :is(.sec-head h2,.ugc-head h2){max-width:calc(100% - 60px)!important}}@media (min-width:821px){html main[data-page="contact"] :is(.sec-head,.ugc-head){max-width:1000px!important}html main[data-page="contact"] :is(.sec-head,.ugc-head)>p{max-width:660px;margin-left:auto;margin-right:auto}}
+html main[data-page="collab"] :is(.sec-head h2,.ugc-head h2){display:inline-block!important;font-family:var(--sans)!important;font-size:clamp(1.75rem,3vw,2.3rem)!important;font-weight:500!important;letter-spacing:.05em!important;text-transform:uppercase!important;color:#2B231E!important;background:transparent!important;border:1.85px solid #BE9B5B!important;box-shadow:4.5px 4.5px 0 0 color-mix(in srgb,#BE9B5B 60%,transparent);padding:.2em .9em .15em!important;text-wrap:balance}html main[data-page="collab"] :is(.sec-head h2,.ugc-head h2) .pop{color:#996661!important}@media (max-width:620px){html main[data-page="collab"] :is(.sec-head h2,.ugc-head h2){max-width:calc(100% - 60px)!important}}@media (min-width:821px){html main[data-page="collab"] :is(.sec-head,.ugc-head){max-width:1000px!important}html main[data-page="collab"] :is(.sec-head,.ugc-head)>p{max-width:660px;margin-left:auto;margin-right:auto}}
 </style>
 <style id="comm-css">html section.contactp .community h3,html section.contactp .community h3 small{font-size:clamp(1.4rem,2.1vw,1.85rem)!important;font-weight:500!important;letter-spacing:.05em!important;line-height:1.12}html section.contactp .community h3 small{color:#D9BF84!important}@media (max-width:820px){html section.contactp .community h3 small{display:block!important;margin:0!important}}</style>
 <style id="shelfb-css">.shelf .item b{text-wrap:balance}</style>
@@ -2488,7 +2488,7 @@ html[data-qh="roomy"][data-llx="quote"] .favrev .rcard .rc-body{padding:22px 22p
 #bnl-toast .bt-spin{flex:0 0 22px;width:22px;height:22px;border:2.5px solid rgba(217,191,132,.3);border-top-color:#D9BF84;border-radius:50%;animation:btspin .9s linear infinite}
 @keyframes btspin{to{transform:rotate(360deg)}}
 </style>
-<style id="cstats3">main[data-page="contact"] .stats4{grid-template-columns:repeat(3,1fr)!important}</style>
+<style id="cstats3">main[data-page="collab"] .stats4{grid-template-columns:repeat(3,1fr)!important}</style>
 </head>
 <body>
 
@@ -2496,7 +2496,7 @@ html[data-qh="roomy"][data-llx="quote"] .favrev .rcard .rc-body{padding:22px 22p
   <div class="brand"><a class="logo" href="/" aria-label="Batter N' Life home"><img width="900" height="428" src="/img/logo_twotone.webp" alt="Batter N' Life"><span class="nm-by">by Melinda</span></a>
   <span class="divider" aria-hidden="true"></span></div>
   <nav aria-label="Main" id="main-nav">
-    <a href="/" aria-current="page">Home</a><a href="/story/">My Story</a><a href="/bake/">Bake Life</a><a href="/mom/">Mom Life</a><a href="/favorites/">Favorites</a><a href="/contact/"><span class="glive">Contact</span><span class="gprev">Let's Collab</span></a><a class="nav-order" href="/orders/">Order a Cake →</a>
+    <a href="/" aria-current="page">Home</a><a href="/story/">My Story</a><a href="/bake/">Bake Life</a><a href="/mom/">Mom Life</a><a href="/favorites/">Favorites</a><a href="/collab/"><span class="glive">Contact</span><span class="gprev">Let's Collab</span></a><a class="nav-order" href="/orders/">Order a Cake →</a>
   </nav>
   <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="icons" aria-label="Social media">
@@ -2529,7 +2529,7 @@ html[data-qh="roomy"][data-llx="quote"] .favrev .rcard .rc-body{padding:22px 22p
       <p class="intro-tag">The heart (and the hands) behind Batter N' Life.</p>
       <p class="intro-more">Curious how it all started? Click below to read my story.</p>
       <!-- "With love, from my kitchen ♥" moves to the end of the My Story page when it is built -->
-      <div class="intro-cta"><a class="btn solid" href="/story/">Read My Story <span aria-hidden="true">→</span></a><a class="btn solid" href="/contact/" data-scroll="#contact-form">Let's Collab <span aria-hidden="true">→</span></a></div>
+      <div class="intro-cta"><a class="btn solid" href="/story/">Read My Story <span aria-hidden="true">→</span></a><a class="btn solid" href="/collab/" data-scroll="#contact-form">Let's Collab <span aria-hidden="true">→</span></a></div>
     </div>
   </div></section>
 
@@ -2590,7 +2590,7 @@ html[data-qh="roomy"][data-llx="quote"] .favrev .rcard .rc-body{padding:22px 22p
         <span class="kicker">Like what you see?</span>
         <h2>Let's work <span class="pop">together!</span></h2>
         <p>Life isn't always perfectly decorated, but there's always something sweet in the mix.</p>
-        <a class="btn solid" href="/contact/">Contact <span aria-hidden="true">→</span></a>
+        <a class="btn solid" href="/collab/">Contact <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
@@ -2613,7 +2613,7 @@ html[data-qh="roomy"][data-llx="quote"] .favrev .rcard .rc-body{padding:22px 22p
       <p>Thank you for being here, whether you came for the buttercream or the motherhood.</p>
       <p class="sig">With love, from my kitchen ♥</p>
     </div>
-    <div class="story-cta"><a class="btn solid" href="/contact/">Let's Connect <span aria-hidden="true">→</span></a></div>
+    <div class="story-cta"><a class="btn solid" href="/collab/">Let's Connect <span aria-hidden="true">→</span></a></div>
   </div></section>
 </main>
 
@@ -2963,7 +2963,7 @@ html[data-qh="roomy"][data-llx="quote"] .favrev .rcard .rc-body{padding:22px 22p
   </div></div></section>
 </main>
 
-<main data-page="contact" hidden>
+<main data-page="collab" hidden>
   <section class="phead"><div class="wrap">
     <span class="kicker"><span class="glive">Contact</span><span class="gprev">Let's Collab</span></span>
     <h1>Work With <span class="pop">Me</span></h1>
@@ -3043,9 +3043,9 @@ f.appendChild(a);f.appendChild(l);f.appendChild(b)}r()})();</script>
 <footer><div class="wrap">
   <div class="top">
     <div class="fbrand"><p class="fname"><img loading="lazy" decoding="async" width="900" height="264" class="flogo" src="/img/logo_letters_light.webp" alt="Batter N' Life"></p><p class="tag">Something sweet in the mix</p></div>
-    <nav aria-label="Footer"><a href="/">Home</a><a href="/story/">My Story</a><a href="/bake/">Bake Life</a><a href="/mom/">Mom Life</a><a href="/favorites/">Favorites</a><a href="/orders/">Orders</a><a href="/contact/"><span class="glive">Contact</span><span class="gprev">Let's Collab</span></a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/story/">My Story</a><a href="/bake/">Bake Life</a><a href="/mom/">Mom Life</a><a href="/favorites/">Favorites</a><a href="/orders/">Orders</a><a href="/collab/"><span class="glive">Contact</span><span class="gprev">Let's Collab</span></a></nav>
   </div>
-  <div class="base"><span>© 2026 Batter N' Life by Melinda · <span class="cfid">Batter N' Baked · DSHS Cottage Food ID #9436</span></span><span><a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a></span></div>
+  <div class="base"><span>© 2026 Batter N' Life by Melinda · <span class="cfid">Batter N' Baked · DSHS Cottage Food ID #9436</span></span><span><a href="/collab/">Contact</a> · <a href="/privacy/">Privacy Policy</a></span></div>
 </div></footer>
 
 <script>
@@ -3126,10 +3126,10 @@ window.bnlSendFS=function(form,to,subject,fields,mailBody,okMsg){
 <script>
 (function(){
   var pages=document.querySelectorAll('main[data-page]'),tabs=document.querySelectorAll('header.bar nav a');
-  function cur(){var p=location.pathname.replace(/^\/+|\/+$/g,'').split('/')[0];return p||'home'}
+  function cur(){var p=location.pathname.replace(/^\/+|\/+$/g,'').split('/')[0];if(p==='contact')p='collab';return p||'home'}
   window.bnlRoute=cur;
   window.bnlGo=function(href){if(href!==location.pathname)history.pushState(null,'',href);route();dispatchEvent(new Event('bnl:route'))};
-  var META={"home": ["Melinda | Batter N' Life | Where Buttercream Meets Motherhood", "Cakes, kids and everything in between. Custom cake orders, baking tips and real life as a mom of four.", "https://batternlife.com/"], "story": ["My Story | Melinda | Batter N' Life", "Meet Melinda: a wife, mom of four and self-taught baker who has created 600+ custom cakes over 10+ years.", "https://batternlife.com/story/"], "bake": ["Custom Cakes in Celina, TX | Batter N' Baked", "Batter N' Baked makes custom celebration cakes to order in Celina, TX, serving the DFW area. Perfect for birthdays, weddings, showers and more. Browse my cake gallery and baking tips, then submit a dessert order.", "https://batternlife.com/bake/"], "mom": ["Mom Life | Batter N' Life", "Family routines, everyday mom life and the real, sweet, messy moments of life with four kids.", "https://batternlife.com/mom/"], "favorites": ["Shop My Favorites | Batter N' Life", "The baking tools, kids' gear, home and beauty favorites I actually use and love.", "https://batternlife.com/favorites/"], "orders": ["Cake Menu & Custom Cake Orders | Batter N' Baked | Celina, TX", "Order a custom cake from Batter N' Baked. Cake flavors, buttercreams and specialty fillings, from Brown Butter Vanilla to Bizcocho Mojadito. Located in Celina, TX, serving DFW. See the menu and start your order.", "https://batternlife.com/orders/"], "privacy": ["Privacy Policy | Batter N' Life", "How Batter N' Life collects, uses, and protects the information you share through the website.", "https://batternlife.com/privacy/"], "contact": ["Contact & Collaborations | Batter N' Life", "Reach out about brand collaborations, partnerships, or just to say hi.", "https://batternlife.com/contact/"]};
+  var META={"home": ["Melinda | Batter N' Life | Where Buttercream Meets Motherhood", "Cakes, kids and everything in between. Custom cake orders, baking tips and real life as a mom of four.", "https://batternlife.com/"], "story": ["My Story | Melinda | Batter N' Life", "Meet Melinda: a wife, mom of four and self-taught baker who has created 600+ custom cakes over 10+ years.", "https://batternlife.com/story/"], "bake": ["Custom Cakes in Celina, TX | Batter N' Baked", "Batter N' Baked makes custom celebration cakes to order in Celina, TX, serving the DFW area. Perfect for birthdays, weddings, showers and more. Browse my cake gallery and baking tips, then submit a dessert order.", "https://batternlife.com/bake/"], "mom": ["Mom Life | Batter N' Life", "Family routines, everyday mom life and the real, sweet, messy moments of life with four kids.", "https://batternlife.com/mom/"], "favorites": ["Shop My Favorites | Batter N' Life", "The baking tools, kids' gear, home and beauty favorites I actually use and love.", "https://batternlife.com/favorites/"], "orders": ["Cake Menu & Custom Cake Orders | Batter N' Baked | Celina, TX", "Order a custom cake from Batter N' Baked. Cake flavors, buttercreams and specialty fillings, from Brown Butter Vanilla to Bizcocho Mojadito. Located in Celina, TX, serving DFW. See the menu and start your order.", "https://batternlife.com/orders/"], "privacy": ["Privacy Policy | Batter N' Life", "How Batter N' Life collects, uses, and protects the information you share through the website.", "https://batternlife.com/privacy/"], "collab": ["Let's Collab | Batter N' Life", "Brand collaborations with Melinda of Batter N' Life. Watch sample videos, download my media kit and send me a message.", "https://batternlife.com/collab/"]};
   function route(){
     var name=cur();if(!document.querySelector('main[data-page="'+name+'"]'))name='home';
     pages.forEach(function(m){m.hidden=m.getAttribute('data-page')!==name});document.documentElement.setAttribute('data-route',name);
@@ -3137,7 +3137,7 @@ window.bnlSendFS=function(form,to,subject,fields,mailBody,okMsg){
     var m=META[name];if(m){document.title=m[0];var d=document.querySelector('meta[name=description]');if(d)d.content=m[1];var c=document.querySelector('link[rel=canonical]');if(c)c.href=m[2]}
     window.scrollTo(0,0);
   }
-  if(location.hash.indexOf('#/')===0){var o=location.hash.slice(2);history.replaceState(null,'',o?'/'+o+'/':'/')}
+  if(location.hash.indexOf('#/')===0){var o=location.hash.slice(2).replace(/^contact\b/,'collab');history.replaceState(null,'',o?'/'+o+'/':'/')}
   document.addEventListener('click',function(e){var a=e.target.closest('a[href^="/"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;e.preventDefault();window.bnlGo(a.getAttribute('href'))});
   addEventListener('popstate',function(){route();dispatchEvent(new Event('bnl:route'))});route();
 })();
@@ -3333,7 +3333,7 @@ setTimeout(function(){pick('c_center')},60);
 })();
 </script>
 <script>
-addEventListener('bnl:route',function(){if(window.bnlRoute()==='contact'){var sel=document.querySelector('#contact-form select[name=reason]');if(sel&&!window.__bnlOrder){sel.value=''}window.__bnlOrder=false}});
+addEventListener('bnl:route',function(){if(window.bnlRoute()==='collab'){var sel=document.querySelector('#contact-form select[name=reason]');if(sel&&!window.__bnlOrder){sel.value=''}window.__bnlOrder=false}});
 </script>
 <script>
 document.querySelectorAll('[data-scroll]').forEach(function(a){a.addEventListener('click',function(){var sel=a.dataset.scroll;setTimeout(function(){var t=document.querySelector(sel),hb=document.querySelector('header.bar'),H=hb?hb.offsetHeight:0;if(!t)return;
